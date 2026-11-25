@@ -1,4 +1,4 @@
-import { publicClient } from "@/service/apiClient";
+import { publicClient } from "@/lib/apiClient";
 import { RegisterClient, RegisterOwner, RegisterVendor } from "../types/Register";
 import { AmbassadorRegistration } from "../types/AmbassadarRegister";
 
@@ -58,7 +58,7 @@ export const verifyEmailOtp = async (data: { email: string, otp: string }) => {
     }
 }
 
-export const sendPhoneOtp = async (data: { name: string, phone: string, purpose?: string  }) => {
+export const sendPhoneOtp = async (data: { name: string, phone: string, purpose?: string }) => {
     try {
         console.log('Sending phone otp...');
         const response = await publicClient.post('/auth/send-phone-otp', data);

@@ -1,4 +1,4 @@
-import { publicClient } from "@/service/apiClient";
+import { publicClient } from "@/lib/apiClient";
 
 export interface OtherServiceParams {
     category?: string;

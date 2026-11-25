@@ -3,15 +3,14 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import RootNavigator from './src/navigations/RootNavigation';
 import { Colors } from '@/theme/theme';
 import { useEffect } from 'react';
-import { getCitiesByState, getStates } from '@/utils/location';
 import requestNotificationPermission from '@/utils/requestNotificationPermission';
 
 function App() {
     const isDarkMode = useColorScheme() === 'dark';
 
-    useEffect(()=>{
+    useEffect(() => {
         requestNotificationPermission();
-    },[])
+    }, []);
 
     return (
         <SafeAreaProvider>

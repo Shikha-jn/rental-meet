@@ -1,4 +1,4 @@
-import { privateClient } from "../apiClient";
+import { privateClient } from "../../lib/apiClient";
 
 export const upload = async (data: FormData) => {
     try {

@@ -1,4 +1,4 @@
-import { privateClient, publicClient } from "@/service/apiClient";
+import { privateClient, publicClient } from "@/lib/apiClient";
 import { ServiceBooking } from "../types/ServiceBooking";
 
 export const createServiceBooking = async (data: ServiceBooking) => {
@@ -68,8 +68,8 @@ export const updateQuotationDownloaded = async (data: {
     }
 }
 
-export const vendorServiceBookings = async() =>{
-    try{
+export const vendorServiceBookings = async () => {
+    try {
         console.log('Fetching vendor service booking...');
 
         const response = await privateClient.get('/vendor/service-bookings');
@@ -77,14 +77,14 @@ export const vendorServiceBookings = async() =>{
         console.log('Vendor service booking response : ', response.data);
 
         return response.data;
-    }catch(error){
+    } catch (error) {
         console.error('Error while fetching vendor bookings : ', error);
         throw error;
     }
 }
 
-export const getServicePlatformSetting = async() =>{
-    try{
+export const getServicePlatformSetting = async () => {
+    try {
         console.log('Fetching service plat form setting.....');
 
         const response = await publicClient.get('/service-platform-settings');
@@ -92,7 +92,7 @@ export const getServicePlatformSetting = async() =>{
         console.log('Service platform setting response : ', response.data);
 
         return response.data;
-    }catch(error){
+    } catch (error) {
         console.error('Error while fetching platform settings: ', error);
         throw error;
     }

@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { Spacing, Colors, Radii, Shadows, Typography } from '@/theme/theme';
-import { privateClient } from '@/service/apiClient';
+import { privateClient } from '@/lib/apiClient';
 import { NativeBottomTabScreenProps } from '@react-navigation/bottom-tabs/unstable';
 import { VendorTabParamList } from '@/navigations/tabNavigations/VendorTabNavigation';
 
@@ -95,8 +95,7 @@ export interface ServicePaymentsResponse {
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
-const fmtCurrency = (n: number) =>
-    '₹' + n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+const fmtCurrency = (n: number) => '₹' + n.toLocaleString('en-IN', { maximumFractionDigits: 2 });
 
 const fmtDate = (d?: Date | string) => {
     if (!d) return '—';
@@ -142,10 +141,7 @@ const PaymentStatusConfig: Record<
     },
 };
 
-const BookingStatusConfig: Record<
-    string,
-    { color: string; bg: string; label: string }
-> = {
+const BookingStatusConfig: Record<string, { color: string; bg: string; label: string }> = {
     enquiry: { color: Colors.info, bg: Colors.infoLight, label: 'Enquiry' },
     confirmed: { color: Colors.success, bg: Colors.successLight, label: 'Confirmed' },
     cancelled: { color: '#EF4444', bg: '#FEF2F2', label: 'Cancelled' },
@@ -234,9 +230,7 @@ function BookingCard({ booking: b, index, onCall, onViewReceipt }: BookingCardPr
 
     const customerName = b.customerInfo?.name ?? 'Unknown Customer';
     const serviceName = b.serviceSnapshot?.title ?? 'Service';
-    const location = [b.serviceSnapshot?.city, b.serviceSnapshot?.state]
-        .filter(Boolean)
-        .join(', ');
+    const location = [b.serviceSnapshot?.city, b.serviceSnapshot?.state].filter(Boolean).join(', ');
     const pricing = b.pricing;
     const totalGST = (pricing?.serviceCGST ?? 0) + (pricing?.serviceSGST ?? 0);
     const itemsTotal = b.items.reduce((sum, item) => sum + (item.amount ?? 0), 0);
@@ -442,7 +436,11 @@ function BookingCard({ booking: b, index, onCall, onViewReceipt }: BookingCardPr
                         <Text style={s.expandSectionTitle}>PAYMENT DETAILS</Text>
                         {!!b.paymentDetails?.paidAt && (
                             <View style={s.expandRow}>
-                                <Ionicons name="card-outline" size={13} color={Colors.charcoalLight} />
+                                <Ionicons
+                                    name="card-outline"
+                                    size={13}
+                                    color={Colors.charcoalLight}
+                                />
                                 <Text style={s.expandRowText}>
                                     Paid on {fmtDateTime(b.paymentDetails.paidAt)}
                                 </Text>
@@ -487,9 +485,7 @@ function BookingCard({ booking: b, index, onCall, onViewReceipt }: BookingCardPr
 
                         {(pricing?.serviceCGST ?? 0) > 0 && (
                             <View style={s.priceRow}>
-                                <Text style={s.priceLabel}>
-                                    CGST ({pricing?.cgstPct ?? 0}%)
-                                </Text>
+                                <Text style={s.priceLabel}>CGST ({pricing?.cgstPct ?? 0}%)</Text>
                                 <Text style={s.priceValue}>
                                     {fmtCurrency(pricing?.serviceCGST ?? 0)}
                                 </Text>
@@ -498,9 +494,7 @@ function BookingCard({ booking: b, index, onCall, onViewReceipt }: BookingCardPr
 
                         {(pricing?.serviceSGST ?? 0) > 0 && (
                             <View style={s.priceRow}>
-                                <Text style={s.priceLabel}>
-                                    SGST ({pricing?.sgstPct ?? 0}%)
-                                </Text>
+                                <Text style={s.priceLabel}>SGST ({pricing?.sgstPct ?? 0}%)</Text>
                                 <Text style={s.priceValue}>
                                     {fmtCurrency(pricing?.serviceSGST ?? 0)}
                                 </Text>
@@ -584,30 +578,41 @@ function useGetServicePayments({ page = 1, limit = 100 } = {}) {
     const [isLoading, setIsLoading] = useState(false);
     const [isRefetching, setIsRefetching] = useState(false);
 
-    const load = useCallback(async (isRefetch = false) => {
-        isRefetch ? setIsRefetching(true) : setIsLoading(true);
-        try {
-            const response = await privateClient.get('/vendor/payments', {params: {page: 1, limit: 100}})
-            setData(response.data);
-        } finally {
-            setIsLoading(false);
-            setIsRefetching(false);
-        }
-    }, [page, limit]);
+    const load = useCallback(
+        async (isRefetch = false) => {
+            isRefetch ? setIsRefetching(true) : setIsLoading(true);
+            try {
+                const response = await privateClient.get('/vendor/payments', {
+                    params: { page: 1, limit: 100 },
+                });
+                setData(response.data);
+            } finally {
+                setIsLoading(false);
+                setIsRefetching(false);
+            }
+        },
+        [page, limit],
+    );
 
-    useEffect(() => { load(); }, [load]);
+    useEffect(() => {
+        load();
+    }, [load]);
 
     return { data, isLoading, isRefetching, refetch: () => load(true) };
 }
 
-type ServicePaymentScreenProps = NativeBottomTabScreenProps<VendorTabParamList,'payment' >
+type ServicePaymentScreenProps = NativeBottomTabScreenProps<VendorTabParamList, 'payment'>;
 // ─── Screen ───────────────────────────────────────────────────────────────────
 export default function ServicePaymentsScreen() {
     const { data, isLoading, isRefetching, refetch } = useGetServicePayments();
 
     const [search, setSearch] = useState('');
-    const [paymentFilter, setPaymentFilter] = useState<'all' | 'paid' | 'pending' | 'failed'>('all');
-    const [statusFilter, setStatusFilter] = useState<'all' | 'enquiry' | 'confirmed' | 'cancelled' | 'completed'>('all');
+    const [paymentFilter, setPaymentFilter] = useState<'all' | 'paid' | 'pending' | 'failed'>(
+        'all',
+    );
+    const [statusFilter, setStatusFilter] = useState<
+        'all' | 'enquiry' | 'confirmed' | 'cancelled' | 'completed'
+    >('all');
 
     const headerFade = useRef(new Animated.Value(0)).current;
     const headerSlide = useRef(new Animated.Value(-14)).current;
@@ -615,7 +620,12 @@ export default function ServicePaymentsScreen() {
     useEffect(() => {
         Animated.parallel([
             Animated.timing(headerFade, { toValue: 1, duration: 380, useNativeDriver: true }),
-            Animated.spring(headerSlide, { toValue: 0, speed: 16, bounciness: 4, useNativeDriver: true }),
+            Animated.spring(headerSlide, {
+                toValue: 0,
+                speed: 16,
+                bounciness: 4,
+                useNativeDriver: true,
+            }),
         ]).start();
     }, []);
 
@@ -627,13 +637,14 @@ export default function ServicePaymentsScreen() {
         if (statusFilter !== 'all') list = list.filter(b => b.status === statusFilter);
         if (search.trim()) {
             const q = search.trim().toLowerCase();
-            list = list.filter(b =>
-                (b.bookingNumber ?? '').toLowerCase().includes(q) ||
-                (b.quotationNumber ?? '').toLowerCase().includes(q) ||
-                (b.customerInfo?.name ?? '').toLowerCase().includes(q) ||
-                (b.customerInfo?.phone ?? '').includes(q) ||
-                (b.customerInfo?.company ?? '').toLowerCase().includes(q) ||
-                (b.serviceSnapshot?.title ?? '').toLowerCase().includes(q),
+            list = list.filter(
+                b =>
+                    (b.bookingNumber ?? '').toLowerCase().includes(q) ||
+                    (b.quotationNumber ?? '').toLowerCase().includes(q) ||
+                    (b.customerInfo?.name ?? '').toLowerCase().includes(q) ||
+                    (b.customerInfo?.phone ?? '').includes(q) ||
+                    (b.customerInfo?.company ?? '').toLowerCase().includes(q) ||
+                    (b.serviceSnapshot?.title ?? '').toLowerCase().includes(q),
             );
         }
         return list;
@@ -653,7 +664,10 @@ export default function ServicePaymentsScreen() {
         <View style={s.root}>
             {/* Header */}
             <Animated.View
-                style={[s.header, { opacity: headerFade, transform: [{ translateY: headerSlide }] }]}
+                style={[
+                    s.header,
+                    { opacity: headerFade, transform: [{ translateY: headerSlide }] },
+                ]}
             >
                 <View style={s.headerAccent} />
                 <View style={s.headerContent}>
@@ -760,7 +774,9 @@ export default function ServicePaymentsScreen() {
                                     statusFilter === f && s.statusChipTextActive,
                                 ]}
                             >
-                                {f === 'all' ? 'All Bookings' : f.charAt(0).toUpperCase() + f.slice(1)}
+                                {f === 'all'
+                                    ? 'All Bookings'
+                                    : f.charAt(0).toUpperCase() + f.slice(1)}
                             </Text>
                         </TouchableOpacity>
                     ))}
@@ -804,7 +820,11 @@ export default function ServicePaymentsScreen() {
                 ) : filtered.length === 0 ? (
                     <View style={s.emptyWrap}>
                         <View style={s.emptyIconWrap}>
-                            <Ionicons name="receipt-outline" size={36} color={Colors.primaryBorder} />
+                            <Ionicons
+                                name="receipt-outline"
+                                size={36}
+                                color={Colors.primaryBorder}
+                            />
                         </View>
                         <Text style={s.emptyTitle}>No payments found</Text>
                         <Text style={s.emptySub}>

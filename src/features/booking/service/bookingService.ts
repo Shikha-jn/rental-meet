@@ -1,4 +1,4 @@
-import { privateClient } from "@/service/apiClient";
+import { privateClient } from "@/lib/apiClient";
 import { Booking, ModifyBookingPayload } from "../types/Booking";
 
 export interface BookingParasms {
@@ -102,7 +102,7 @@ export const approveSoon = async (id: string) => {
 
 export const createBooking = async (data: Booking) => {
     try {
-        console.log('Creating booking ....', )
+        console.log('Creating booking ....',)
 
         const response = await privateClient.post('/bookings', data);
 

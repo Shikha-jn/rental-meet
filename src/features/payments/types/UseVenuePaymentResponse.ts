@@ -1,4 +1,4 @@
-import { privateClient } from '@/service/apiClient';
+import { privateClient } from '@/lib/apiClient';
 import { useState, useEffect, useCallback } from 'react';
 
 // ─── Types (mirrors the /owner/payments API response) ─────────────────────────
@@ -306,7 +306,7 @@ export function useGetVenuePayments({ enabled = true }: UseGetVenuePaymentsOptio
             if (!enabled) return;
             isRefetch ? setIsRefetching(true) : setIsLoading(true);
             try {
-                
+
                 const response = await privateClient.get('owner/payments', {})
                 setData(MOCK_RESPONSE);
                 setError(null);

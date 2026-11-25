@@ -1,4 +1,4 @@
-import { privateClient } from "@/service/apiClient";
+import { privateClient } from "@/lib/apiClient";
 import { Coupon } from "../types/Coupon";
 
 export const getVendorCoupons = async () => {

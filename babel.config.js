@@ -18,7 +18,8 @@ module.exports = {
           '@store': './src/store',
           '@theme': './src/theme',
           '@types': './src/types',
-          '@features': './src/features'
+          '@features': './src/features',
+          '@lib': './src/lib'
         },
       }
     ]

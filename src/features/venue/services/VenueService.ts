@@ -1,24 +1,24 @@
-import { privateClient, publicClient } from "@/service/apiClient";
+import { privateClient, publicClient } from "@/lib/apiClient";
 import { Venue } from "../types/Venue";
 import { AmbassadorAddVenue } from "@/features/ambassador/types/AmbassadorAddVenue";
 
 export interface VenueParams {
-  city?: string;
-  location?: string;
-  venueType?: string;
-  capacity?: string;
-  status?: string;
-  minPrice?: number;
-  maxPrice?: number;
-  search?: string;
-  page?: string;
-  limit?: string;
+    city?: string;
+    location?: string;
+    venueType?: string;
+    capacity?: string;
+    status?: string;
+    minPrice?: number;
+    maxPrice?: number;
+    search?: string;
+    page?: string;
+    limit?: string;
 }
-export const getAllVenues = async (params?:VenueParams) => {
+export const getAllVenues = async (params?: VenueParams) => {
     try {
         console.log('Fetching all venues....');
 
-        const response = await publicClient.get('/venues', {params});
+        const response = await publicClient.get('/venues', { params });
 
         console.log('Venues response : ', response.data);
 

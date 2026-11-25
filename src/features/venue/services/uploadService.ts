@@ -1,4 +1,4 @@
-import { privateClient } from "@/service/apiClient";
+import { privateClient } from "@/lib/apiClient";
 
 export const uploadImage = async (data: { file: any, folder: string }) => {
     try {

@@ -1,4 +1,4 @@
-import { publicClient } from "@/service/apiClient";
+import { publicClient } from "@/lib/apiClient";
 
 export const getVenuePlatformSettings = async () => {
     try {
@@ -15,8 +15,8 @@ export const getVenuePlatformSettings = async () => {
     }
 };
 
-export const getTermsConditions = async() =>{
-    try{
+export const getTermsConditions = async () => {
+    try {
         console.log('Fetching terms and conditions....');
 
         const response = await publicClient.get('/terms');
@@ -24,7 +24,7 @@ export const getTermsConditions = async() =>{
         console.log('Terms and condition response : ', response.data);
 
         return response.data;
-    }catch(error){
+    } catch (error) {
         console.error('Error while fetching terms : ', error);
         throw error;
     }

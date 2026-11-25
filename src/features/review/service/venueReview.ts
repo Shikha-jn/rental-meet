@@ -1,4 +1,4 @@
-import { privateClient, publicClient } from "@/service/apiClient";
+import { privateClient, publicClient } from "@/lib/apiClient";
 import { VenueReview } from "../types/VenueReview";
 
 export const getVenueReviews = async (venueId: string) => {

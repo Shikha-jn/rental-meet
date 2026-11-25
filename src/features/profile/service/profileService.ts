@@ -1,4 +1,4 @@
-import { privateClient } from "@/service/apiClient";
+import { privateClient } from "@/lib/apiClient";
 import { UpdateUser } from "../types/User";
 
 export const getMyProfile = async () => {

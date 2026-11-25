@@ -1,4 +1,4 @@
-import { privateClient, publicClient } from "@/service/apiClient"
+import { privateClient, publicClient } from "@/lib/apiClient"
 import { CreateAmbassadorPayout } from "../types/AmbassadorPayout";
 
 const Base = '/ambassador'
@@ -95,7 +95,7 @@ export const getAmbassadorProfile = async () => {
     }
 }
 
-export const updateAmbassadorProfile = async (data:any) => {
+export const updateAmbassadorProfile = async (data: any) => {
     try {
         const reposne = await privateClient.put(`${Base}/profile`, data);
         return reposne.data;

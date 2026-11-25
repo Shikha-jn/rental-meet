@@ -1,5 +1,5 @@
 export type ApiError = {
-    status?: number;
+    status: number;
     message: string;
     data?: any;
 }
