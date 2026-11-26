@@ -17,7 +17,7 @@ import Field from '@/components/UI/InputField';
 import LoadingDots from '@/components/UI/loading-dots';
 import PasswordStrength from '@/components/UI/password-strength-bar';
 import { useAlert } from '@/context/AlertContext';
-import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme/theme';
+import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import { ApiError } from '@/types/ApiError';
 import { useForgotPassword, useResetPassword } from '../hooks/usePasswordReset';

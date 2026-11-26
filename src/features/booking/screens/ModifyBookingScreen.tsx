@@ -13,7 +13,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '@/types/RootStackParamList';
-import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme/theme';
+import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme';
 import { useModifyingBooking } from '../hooks/useModifyingBooking';
 import { ApiError } from '@/types/ApiError';
 import { ModifyBookingPayload } from '../types/Booking';

@@ -1,4 +1,4 @@
-import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme/theme';
+import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme';
 import React from 'react';
 import {
     Modal,
@@ -48,7 +48,15 @@ const VerifiedPill = () => (
     </View>
 );
 
-const DetailRow = ({ label, value, valueColor }: { label: string; value: string; valueColor?: string }) => (
+const DetailRow = ({
+    label,
+    value,
+    valueColor,
+}: {
+    label: string;
+    value: string;
+    valueColor?: string;
+}) => (
     <View style={styles.detailRow}>
         <Text style={styles.detailLabel}>{label}</Text>
         <Text style={[styles.detailValue, valueColor ? { color: valueColor } : null]}>{value}</Text>
@@ -132,7 +140,7 @@ export default function RequestPayoutModal({
                             placeholderTextColor={Colors.charcoalLight}
                             keyboardType="numeric"
                             value={amount}
-                            onChangeText={(t) => setAmount(t.replace(/[^0-9]/g, ''))}
+                            onChangeText={t => setAmount(t.replace(/[^0-9]/g, ''))}
                             editable={!isSubmitting}
                         />
                     </View>
@@ -202,7 +210,10 @@ export default function RequestPayoutModal({
                                     label="Account Holder:"
                                     value={bankAccount?.accountHolder || N_A}
                                 />
-                                <DetailRow label="Bank Name:" value={bankAccount?.bankName || N_A} />
+                                <DetailRow
+                                    label="Bank Name:"
+                                    value={bankAccount?.bankName || N_A}
+                                />
                                 <DetailRow
                                     label="Account Number:"
                                     value={bankAccount?.accountNumber || N_A}
@@ -210,7 +221,11 @@ export default function RequestPayoutModal({
                                 <DetailRow
                                     label="IFSC Code:"
                                     value={bankAccount?.ifscCode || N_A}
-                                    valueColor={bankAccount?.ifscCode ? undefined : Colors.warning ?? '#D97706'}
+                                    valueColor={
+                                        bankAccount?.ifscCode
+                                            ? undefined
+                                            : Colors.warning ?? '#D97706'
+                                    }
                                 />
                             </View>
                         </View>

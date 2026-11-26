@@ -9,7 +9,7 @@ import {
     Modal,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors } from '@/theme/theme';
+import { Colors } from '@/theme';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -85,7 +85,7 @@ const BUTTON_STYLES: Record<string, object> = {
         bg: Colors.primary,
         text: '#FFFFFF',
         border: 'transparent',
-        shadow:Colors.primaryLight,
+        shadow: Colors.primaryLight,
     },
     secondary: {
         bg: '#1A1A1A',

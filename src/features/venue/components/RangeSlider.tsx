@@ -1,6 +1,6 @@
-import { Typography, Colors, Shadows } from "@/theme/theme";
-import { useRef, useEffect } from "react";
-import { View, PanResponder, Text, StyleSheet } from "react-native";
+import { Typography, Colors, Shadows } from '@/theme';
+import { useRef, useEffect } from 'react';
+import { View, PanResponder, Text, StyleSheet } from 'react-native';
 
 // ── Dual-handle Range Slider ──────────────────────────────────────────────────
 export interface RangeSliderProps {
@@ -12,7 +12,14 @@ export interface RangeSliderProps {
     onValueChange: (low: number, high: number) => void;
 }
 
-export default function RangeSlider({ min, max, step, low, high, onValueChange }: RangeSliderProps) {
+export default function RangeSlider({
+    min,
+    max,
+    step,
+    low,
+    high,
+    onValueChange,
+}: RangeSliderProps) {
     const sliderRef = useRef<View>(null);
     const sliderWidth = useRef(0);
     const lowRef = useRef(low);

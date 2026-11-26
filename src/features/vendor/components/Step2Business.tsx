@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TextInput, ScrollView, TouchableOpacity } from 'react-native';
-import { Colors, Spacing, Radii, Typography } from '@/theme/theme';
+import { Colors, Spacing, Radii, Typography } from '@/theme';
 import { VendorService } from '@features/otherService/types/VendorService';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Field from '@/components/UI/InputField';

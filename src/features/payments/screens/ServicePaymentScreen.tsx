@@ -11,7 +11,7 @@ import {
     RefreshControl,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Spacing, Colors, Radii, Shadows, Typography } from '@/theme/theme';
+import { Spacing, Colors, Radii, Shadows, Typography } from '@/theme';
 import { privateClient } from '@/lib/apiClient';
 import { NativeBottomTabScreenProps } from '@react-navigation/bottom-tabs/unstable';
 import { VendorTabParamList } from '@/navigations/tabNavigations/VendorTabNavigation';

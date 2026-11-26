@@ -12,7 +12,7 @@ import {
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '@/types/RootStackParamList';
-import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme/theme';
+import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme';
 import { ServiceBooking } from '@/features/booking/types/ServiceBooking';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -232,7 +232,7 @@ export default function ServiceBookingDetailScreen({ route, navigation }: Props)
                 {refetch && (
                     <TouchableOpacity
                         style={s.retryBtn}
-                        onPress={() =>console.log('Refetch')}
+                        onPress={() => console.log('Refetch')}
                         activeOpacity={0.8}
                     >
                         <Text style={s.retryBtnText}>Retry</Text>

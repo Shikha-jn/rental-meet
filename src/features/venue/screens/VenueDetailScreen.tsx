@@ -17,7 +17,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import { useAuthStore } from '@/store/useAuthStore';
-import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme/theme';
+import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme';
 import { Venue } from '@/features/venue/types/Venue';
 import BookingSheet, { SelectedAmenityItem, formatTime } from '../models/BookingSheet';
 import { useAlert } from '@/context/AlertContext';
@@ -572,7 +572,7 @@ export default function VenueDetailScreen({ route, navigation }: Props) {
                         label: 'Login',
                         onPress: () => {
                             alert.dismiss();
-                            navigation.navigate('login')
+                            navigation.navigate('login');
                         },
                         style: 'primary',
                     },

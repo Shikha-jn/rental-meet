@@ -10,7 +10,7 @@ import {
     KeyboardAvoidingView,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme/theme';
+import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme';
 import { VendorService } from '@/features/otherService/types/VendorService';
 import Step1Contact from '../components/Step1Contact';
 import Step2Business from '../components/Step2Business';

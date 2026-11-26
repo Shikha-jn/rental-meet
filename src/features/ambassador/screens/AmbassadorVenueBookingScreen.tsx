@@ -1,4 +1,4 @@
-import { Colors, Shadows, StatusConfig, Spacing, Typography, Radii } from '@/theme/theme';
+import { Colors, Shadows, StatusConfig, Spacing, Typography, Radii } from '@/theme';
 import React, { useMemo, useState, useCallback, useRef, useEffect } from 'react';
 import {
     View,
@@ -183,7 +183,7 @@ export default function AmbasssadorVenueBookingScreen({
     // Navigation helpers — adjust route names to match your actual
     // AmbassadorTabParamList / parent stack navigator.
     const goToOnboardVenue = () => rootNav.navigate('ambassadorAddVenue');
-    const goToBookingDetail = (booking: AmbassadorBooking) =>navigation.navigate('bookings');
+    const goToBookingDetail = (booking: AmbassadorBooking) => navigation.navigate('bookings');
 
     const activeFilterLabel = FILTERS.find(f => f.key === filter)?.label ?? 'All Bookings';
 
@@ -211,7 +211,7 @@ export default function AmbasssadorVenueBookingScreen({
                         <Pressy style={styles.listVenueBtn} onPress={goToOnboardVenue}>
                             <Icon name="add-circle" size={16} color={Colors.white} />
                             <Text style={styles.listVenueBtnText}>List Venue</Text>
-                        </Pressy>                        
+                        </Pressy>
                     </View>
                 </View>
             </Animated.View>

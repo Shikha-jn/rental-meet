@@ -19,7 +19,7 @@ import { useAlert } from '@/context/AlertContext';
 import { Booking } from '@/features/booking/types/Booking';
 import { ClientTabParamList } from '@/navigations/tabNavigations/ClientTabNavigation';
 import { useAuthStore } from '@/store/useAuthStore';
-import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme/theme';
+import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import useEntrance from '@/hooks/useEntrance';
 import { useGetMyProfile } from '../hooks/useGetMyProfile';

@@ -22,7 +22,7 @@ import NotAuthenticatedScreen from '@/components/not-authenticated';
 import EmptyState from '@/components/UI/empty-state';
 import Loader from '@/components/UI/loader';
 import { ClientTabParamList } from '@/navigations/tabNavigations/ClientTabNavigation';
-import { StatusConfig, Colors, Radii, Shadows, Spacing, Typography } from '@/theme/theme';
+import { StatusConfig, Colors, Radii, Shadows, Spacing, Typography } from '@/theme';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import { Booking } from '../types/Booking';
 import { useGetCustomerServicebookings } from '../hooks/useVendorBooking';

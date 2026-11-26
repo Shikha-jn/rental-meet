@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Animated } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors, Typography, TAB_CENTER_SIZE } from '../../theme/theme';
+import { Colors, Typography, TAB_CENTER_SIZE } from '../../theme';
 import { TabConfig } from '../../types/TabConfig';
 
 interface CenterTabProps {

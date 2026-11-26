@@ -9,7 +9,7 @@ import {
     Dimensions,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors, Radii, Typography } from '../../theme/theme';
+import { Colors, Radii, Typography } from '../../theme';
 import { useNavigation } from '@react-navigation/native';
 
 const { width } = Dimensions.get('window');

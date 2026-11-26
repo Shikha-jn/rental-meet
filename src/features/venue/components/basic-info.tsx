@@ -9,7 +9,7 @@ import {
     ActivityIndicator,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors, Typography, Spacing, Radii } from '../../../theme/theme';
+import { Colors, Typography, Spacing, Radii } from '../../../theme';
 import {
     StepHeader,
     SectionCard,

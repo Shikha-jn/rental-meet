@@ -1,7 +1,7 @@
 import { useRef, useEffect } from 'react';
 import { Animated, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { StatusConfig, Colors, Radii, Shadows, Spacing, Typography } from '../../theme/theme';
+import { StatusConfig, Colors, Radii, Shadows, Spacing, Typography } from '../../theme';
 
 export default function BookingCard({
     booking,

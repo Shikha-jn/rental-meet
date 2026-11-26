@@ -18,7 +18,7 @@ import {
 } from 'react-native-image-picker';
 import LoadingDots from '@/components/UI/loading-dots';
 import { useAlert } from '@/context/AlertContext';
-import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme/theme';
+import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme';
 import { ApiError } from '@/types/ApiError';
 import { User } from '../types/User';
 

@@ -10,7 +10,7 @@ import {
     Keyboard,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme/theme';
+import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme';
 
 export type DropdownOption = {
     name: string;

@@ -2,7 +2,7 @@ import { useRef, useEffect } from 'react';
 import { Animated, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { ROLES } from '../types/Role';
-import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme/theme';
+import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme';
 
 export function RoleCard({
     role,
@@ -56,7 +56,7 @@ export function RoleCard({
             )}
 
             <TouchableOpacity
-                style={[styles.card, {backgroundColor: role.cardBg}]}
+                style={[styles.card, { backgroundColor: role.cardBg }]}
                 onPress={() => onSelect(role.id)}
                 onPressIn={onPressIn}
                 onPressOut={onPressOut}

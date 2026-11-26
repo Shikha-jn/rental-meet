@@ -11,7 +11,7 @@ import {
     ActivityIndicator,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme/theme';
+import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme';
 import { VendorService } from '@/features/otherService/types/VendorService';
 import Step1Contact from '../components/Step1Contact';
 import Step2Business from '../components/Step2Business';
@@ -197,7 +197,7 @@ const ts = StyleSheet.create({
     },
     connectorDone: { backgroundColor: Colors.success },
 });
-type updateScreeenProps = NativeStackScreenProps<RootStackParamList, 'updateVendorService'>
+type updateScreeenProps = NativeStackScreenProps<RootStackParamList, 'updateVendorService'>;
 // ─── Main Screen ──────────────────────────────────────────────────────────────
 export default function UpdateServiceScreen({ navigation, route }: updateScreeenProps) {
     const { serviceId, initialData } = route?.params ?? {};
@@ -277,17 +277,15 @@ export default function UpdateServiceScreen({ navigation, route }: updateScreeen
 
         console.log('Update service payload:', cleanData);
 
-        updateService(cleanData,
-            {
-                onSuccess: () => {
-                    alert.success('Updated', 'Service updated successfully');
-                    navigation.goBack();
-                },
-                onError: (error: ApiError) => {
-                    alert.error('Failed', error.message || 'Something went wrong');
-                },
+        updateService(cleanData, {
+            onSuccess: () => {
+                alert.success('Updated', 'Service updated successfully');
+                navigation.goBack();
             },
-        );
+            onError: (error: ApiError) => {
+                alert.error('Failed', error.message || 'Something went wrong');
+            },
+        });
     };
 
     const renderStep = () => {

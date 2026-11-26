@@ -20,7 +20,7 @@ import Field from '@/components/UI/InputField';
 import SearchableDropdown, { DropdownOption } from '@/components/UI/SearchableDropDown';
 import SelectField from '@/features/auth/components/SelectField';
 import { useAlert } from '@/context/AlertContext';
-import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme/theme';
+import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import { getCitiesByState, getStates } from '@/utils/location';
 import {
@@ -321,7 +321,8 @@ export const AmbassadorAddVenueScreen = ({ navigation }: Props) => {
             }
         } else {
             PHOTO_SLOTS.forEach(({ key, label, required }) => {
-                if (!photos[key] && required) nextErrors[key] = `Add a ${label.toLowerCase()} photo`;
+                if (!photos[key] && required)
+                    nextErrors[key] = `Add a ${label.toLowerCase()} photo`;
             });
             if (!form.termsAccepted) nextErrors.termsAccepted = 'Confirm before submitting';
         }

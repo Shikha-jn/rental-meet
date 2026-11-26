@@ -1,7 +1,7 @@
-import { Colors, Radii, Spacing, Typography } from "@/theme/theme";
-import { View, Image, Text, TouchableOpacity, StyleSheet } from "react-native";
-import Ionicons from "react-native-vector-icons/Ionicons";
-import { PickedFile } from "../screens/RegisterScreen";
+import { Colors, Radii, Spacing, Typography } from '@/theme';
+import { View, Image, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import { PickedFile } from '../screens/RegisterScreen';
 
 // ── KYC doc upload card sub-component (step 2) ───────────────────────────────
 export interface KycDocCardProps {
@@ -14,7 +14,15 @@ export interface KycDocCardProps {
     preferCamera?: boolean;
 }
 
-export function KycDocCard({ label, icon, file, onPick, onRemove, error, preferCamera }: KycDocCardProps) {
+export function KycDocCard({
+    label,
+    icon,
+    file,
+    onPick,
+    onRemove,
+    error,
+    preferCamera,
+}: KycDocCardProps) {
     return (
         <View>
             {file ? (

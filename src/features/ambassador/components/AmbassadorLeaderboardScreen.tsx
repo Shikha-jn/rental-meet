@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, ScrollView, StyleSheet, ActivityIndicator } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
-import { Colors, Typography, Spacing, Radii, Shadows } from '@theme/theme';
+import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme';
 import { useGetLeaderboard } from '../hooks/useAmbassador';
 
 type LeaderboardRow = {

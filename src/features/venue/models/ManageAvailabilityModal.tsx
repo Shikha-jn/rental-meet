@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/datetimepicker';
-import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme/theme';
+import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme';
 import { useBlockedDates } from '@/features/booking/hooks/useGetBlockedDates';
 
 // ─── Types ────────────────────────────────────────────────────────────────────

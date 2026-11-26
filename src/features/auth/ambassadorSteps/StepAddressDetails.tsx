@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Checkbox from '../components/Checkbox';
-import { Colors, Spacing, Typography } from '@/theme/theme';
+import { Colors, Spacing, Typography } from '@/theme';
 import Field from '@/components/UI/InputField';
 import SearchableDropdown from '@/components/UI/SearchableDropDown';
 import { getCitiesByState, getDistrictByState, getStates } from '@/utils/location';
@@ -70,7 +70,9 @@ export default function StepAddressDetails({ data, onChange, errors }: StepAddre
             } else if (error?.code === 3) {
                 setLocationError('Location request timed out. Please try again.');
             } else if (error?.code === 2) {
-                setLocationError('Could not determine your position. Try again outdoors or with GPS on.');
+                setLocationError(
+                    'Could not determine your position. Try again outdoors or with GPS on.',
+                );
             } else {
                 console.error('Location error:', error);
                 setLocationError(error?.message || 'Could not access your location.');
@@ -189,7 +191,7 @@ export default function StepAddressDetails({ data, onChange, errors }: StepAddre
                 onChangeText={t => setAddress('areaCoverage', t)}
                 autoCapitalize="sentences"
             />
-{/* 
+            {/* 
             <Text style={styles.subHeading}>Preferred Working Area</Text>
 
             <Checkbox

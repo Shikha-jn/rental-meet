@@ -10,7 +10,7 @@ import {
     RefreshControl,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Spacing, Colors, Radii, Shadows, Typography } from '@/theme/theme';
+import { Spacing, Colors, Radii, Shadows, Typography } from '@/theme';
 import { useGetVendorQuationDownloads } from '../hooks/useVendorQuotaion';
 import { useAuthStore } from '@/store/useAuthStore';
 import { useGetVenueQuotations } from '../hooks/useVenueQuotations';
@@ -580,8 +580,8 @@ function HeaderSummary({ quotations }: { quotations: NormalisedQuotation[] }) {
 }
 
 // ─── Screen ────────────────────────────────────────────────────────────────────
-export default function  QuotationDownloadsScreen() {
-    const { user } = useAuthStore(); 
+export default function QuotationDownloadsScreen() {
+    const { user } = useAuthStore();
     const isVendor = user?.role === 'vendor';
     const isVenue = user?.role === 'owner'; // venue owner
 

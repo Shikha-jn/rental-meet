@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet, TouchableOpacity, Modal, TextInput } from 'react-native';
 import SelectField from '../components/SelectField';
 import CalendarModal from '@components/UI/calenderModal';
-import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme/theme';
+import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme';
 import Field from '@/components/UI/InputField';
 import PasswordStrength from '@/components/UI/password-strength-bar';
 import { AmbassadorRegistration } from '../types/AmbassadarRegister';

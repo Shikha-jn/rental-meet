@@ -16,7 +16,7 @@ import { VenueType } from '../types/VenueType';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import { useGetVenueType } from '../hooks/useGetVenueType';
 import Loader from '@/components/UI/loader';
-import { Spacing, Colors, Shadows, Typography, Radii } from '@/theme/theme';
+import { Spacing, Colors, Shadows, Typography, Radii } from '@/theme';
 
 const { width: W } = Dimensions.get('window');
 

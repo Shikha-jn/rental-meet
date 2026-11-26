@@ -10,7 +10,7 @@ import {
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import LinearGradient from 'react-native-linear-gradient';
 
-import { Colors, Typography, Spacing, Radii, Shadows } from '@theme/theme';
+import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme';
 import { useGetAmbassadorDashboard } from '../hooks/useAmbassador';
 
 // ── Types ─────────────────────────────────────────────────────────────────────

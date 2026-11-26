@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import DocumentUploadCard from '../components/DocumentUploadCard';
 import Checkbox from '../components/Checkbox';
-import { Colors, Radii, Spacing, Typography } from '@/theme/theme';
+import { Colors, Radii, Spacing, Typography } from '@/theme';
 import Field from '@/components/UI/InputField';
 import { AmbassadorRegistration } from '../types/AmbassadarRegister';
 import { FieldErrors } from '../validation/ambassadorValidation';
@@ -217,7 +217,7 @@ export default function StepDocumentsDeclaration({
                         placeholder="Enter your full name"
                         icon="create-outline"
                         value={name || declaration.applicantSignatureName}
-                        onChangeText={t => setDeclaration('applicantSignatureName', t )}
+                        onChangeText={t => setDeclaration('applicantSignatureName', t)}
                         autoCapitalize="words"
                         error={errors.applicantSignatureName}
                     />
@@ -228,7 +228,7 @@ export default function StepDocumentsDeclaration({
                         placeholder="City / Town"
                         icon="location-outline"
                         value={addressDetails.city || declaration.place}
-                        onChangeText={t => setDeclaration('place', t )}
+                        onChangeText={t => setDeclaration('place', t)}
                         autoCapitalize="words"
                         error={errors.place}
                     />
@@ -285,4 +285,3 @@ const styles = StyleSheet.create({
 function useeffect(arg0: () => void, arg1: string[]) {
     throw new Error('Function not implemented.');
 }
-

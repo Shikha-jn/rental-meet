@@ -11,7 +11,7 @@ import {
     Platform,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors, Spacing, Radii, Typography } from '@/theme/theme';
+import { Colors, Spacing, Radii, Typography } from '@/theme';
 import { VendorService } from '@features/otherService/types/VendorService';
 import Field from '@/components/UI/InputField';
 

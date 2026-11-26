@@ -19,7 +19,7 @@ import { launchImageLibrary } from 'react-native-image-picker';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import { useAlert } from '@/context/AlertContext';
 import { useAuthStore } from '@/store/useAuthStore';
-import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme/theme';
+import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme';
 import { RegisterOwner } from '../types/Register';
 import { useRegister } from '../hooks/useRegister';
 import { useUploadImage } from '@/features/profile/hooks/useUploadImage';
@@ -381,7 +381,9 @@ export const VenueOwnerRegistrationScreen = ({ navigation }: VenueOwnerRegistrat
                 setLocationError(error.message);
             } else {
                 console.error('Error detecting current location:', error);
-                setLocationError('Could not fetch your current location. Please enter it manually.');
+                setLocationError(
+                    'Could not fetch your current location. Please enter it manually.',
+                );
             }
         } finally {
             setLocating(false);
@@ -424,7 +426,8 @@ export const VenueOwnerRegistrationScreen = ({ navigation }: VenueOwnerRegistrat
             else if (!venueCityPlaceId && !venueCityFromLocation) {
                 nextErrors.venueCity = 'Select a city from the suggestions';
             }
-            if (!location.state.trim()) nextErrors.venueState = 'Select a state from the suggestions';
+            if (!location.state.trim())
+                nextErrors.venueState = 'Select a state from the suggestions';
             else if (!venueStatePlaceId && !venueStateFromLocation) {
                 nextErrors.venueState = 'Select a state from the suggestions';
             }
@@ -599,7 +602,7 @@ export const VenueOwnerRegistrationScreen = ({ navigation }: VenueOwnerRegistrat
         } catch (error: any) {
             alert.error(
                 'Registration failed',
-                 error?.message || 'Something went wrong. Please try again.',
+                error?.message || 'Something went wrong. Please try again.',
             );
         } finally {
             setSubmitting(false);
@@ -987,9 +990,7 @@ export const VenueOwnerRegistrationScreen = ({ navigation }: VenueOwnerRegistrat
                             setVenueCityFromLocation(false);
                             setErrors(previous => ({ ...previous, venueCity: '' }));
                         }}
-                        fetchOptions={query =>
-                            fetchCityOptions(query, venueData.location.state)
-                        }
+                        fetchOptions={query => fetchCityOptions(query, venueData.location.state)}
                         onSelect={option => {
                             updateLocation('city', option.name);
                             setVenueCityPlaceId(option.placeId);

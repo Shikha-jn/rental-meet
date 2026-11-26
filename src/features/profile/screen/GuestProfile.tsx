@@ -15,7 +15,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import DeviceInfo from 'react-native-device-info';
 import { useAlert } from '@/context/AlertContext';
 import { ClientTabParamList } from '@/navigations/tabNavigations/ClientTabNavigation';
-import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme/theme';
+import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import useEntrance from '@/hooks/useEntrance';
 

@@ -11,7 +11,7 @@ import {
     TextInput,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors, Typography, Spacing, Radii } from '../../../theme/theme';
+import { Colors, Typography, Spacing, Radii } from '../../../theme';
 import Field from '../../../components/UI/InputField';
 import {
     StepHeader,
@@ -31,7 +31,6 @@ import {
 import { coordinatesToAddress } from '@/utils/geocoding';
 
 const PARKING_TYPES = ['Select parking type', 'Free', 'Paid', 'Limited', 'No'];
-
 
 interface Props {
     data: VenueFormData['location'];
@@ -89,7 +88,9 @@ export default function Step2Location({ data, onChange, onPrev, onNext }: Props)
             } else if (error instanceof LocationTimeoutError) {
                 setLocationError(error.message);
             } else {
-                setLocationError('Could not fetch your current location. Please enter it manually.');
+                setLocationError(
+                    'Could not fetch your current location. Please enter it manually.',
+                );
             }
         } finally {
             setLocating(false);

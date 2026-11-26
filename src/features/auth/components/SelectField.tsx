@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Modal, View, Text, TouchableOpacity, StyleSheet, FlatList } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme/theme';
+import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme';
 
 interface SelectFieldProps {
     label: string;
@@ -42,7 +42,12 @@ export default function SelectField({
                 </View>
             )}
 
-            <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
+            <Modal
+                visible={open}
+                transparent
+                animationType="fade"
+                onRequestClose={() => setOpen(false)}
+            >
                 <TouchableOpacity
                     style={styles.backdrop}
                     activeOpacity={1}

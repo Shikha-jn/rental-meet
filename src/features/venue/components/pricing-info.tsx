@@ -6,7 +6,7 @@ import {
     PickerRow,
     NavButtons,
 } from '@/components/UI/shared-components';
-import { Colors, Spacing, Typography, Radii, Shadows } from '@/theme/theme';
+import { Colors, Spacing, Typography, Radii, Shadows } from '@/theme';
 import React, { useState, useRef, useCallback } from 'react';
 import {
     View,
@@ -600,11 +600,10 @@ export default function Step4Pricing({
                                         </Text>
                                     </View>
                                     {EXTENDED_RENT_ROWS.map(row => (
-                                        <View
-                                            key={`${model}-${row.key}`}
-                                            style={s.extendedRateRow}
-                                        >
-                                            <Text style={[s.extendedDurationText, s.extendedDuration]}>
+                                        <View key={`${model}-${row.key}`} style={s.extendedRateRow}>
+                                            <Text
+                                                style={[s.extendedDurationText, s.extendedDuration]}
+                                            >
                                                 {row.label}
                                             </Text>
                                             {(['rate', 'extraPerHour'] as const).map(field => (
@@ -845,10 +844,7 @@ export default function Step4Pricing({
                     return (
                         <TouchableOpacity
                             key={option}
-                            style={[
-                                s.taxOption,
-                                selected && s.taxOptionSelected,
-                            ]}
+                            style={[s.taxOption, selected && s.taxOptionSelected]}
                             onPress={() => set({ taxType: option })}
                             activeOpacity={0.75}
                         >
@@ -1180,7 +1176,11 @@ const s = StyleSheet.create({
         backgroundColor: Colors.background,
     },
     taxOptionSelected: { borderColor: Colors.primary, backgroundColor: Colors.primaryHighLight },
-    taxOptionText: { fontSize: Typography.base, color: Colors.charcoalMid, fontWeight: Typography.medium },
+    taxOptionText: {
+        fontSize: Typography.base,
+        color: Colors.charcoalMid,
+        fontWeight: Typography.medium,
+    },
     taxOptionTextSelected: { color: Colors.primaryDark, fontWeight: Typography.bold },
 });
 

@@ -16,7 +16,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useAlert } from '@/context/AlertContext';
 import { OwnerTabParamList } from '@/navigations/tabNavigations/OwnerTabNavigation';
 import { useAuthStore } from '@/store/useAuthStore';
-import { Spacing, Colors, Radii, Shadows, Typography } from '@/theme/theme';
+import { Spacing, Colors, Radii, Shadows, Typography } from '@/theme';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import { useGetOwnerDashboard } from '../hooks/useGetOwnerDashboard';
 
@@ -392,9 +392,7 @@ export default function OwnerDashboardScreen({ navigation }: Props) {
                     <View style={s.headerRight}>
                         <TouchableOpacity
                             style={s.notifBtn}
-                            onPress={() =>
-                                rootNav.navigate('notification')
-                            }
+                            onPress={() => rootNav.navigate('notification')}
                         >
                             <Ionicons
                                 name="notifications-outline"

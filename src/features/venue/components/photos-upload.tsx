@@ -19,7 +19,7 @@ import {
     ImagePickerResponse,
     Asset,
 } from 'react-native-image-picker';
-import { Colors, Typography, Spacing, Radii } from '../../../theme/theme';
+import { Colors, Typography, Spacing, Radii } from '../../../theme';
 import { StepHeader, SectionCard, NavButtons } from '../../../components/UI/shared-components';
 import { VenueFormData, UploadedImage } from '../types/VenueFormData';
 import { useUploadImage } from '../hooks/useUpload';
@@ -105,10 +105,16 @@ export default function Step5Photos({ data, onChange, onPrev, onNext }: Props) {
                     ];
             } catch (e: any) {
                 console.error('IMAGE UPLOAD ERROR:', e);
-                if(e?.status === 413) {
-                    alert.error('Upload failed',' Image too large. Please select a smaller image (max 5MB).');
+                if (e?.status === 413) {
+                    alert.error(
+                        'Upload failed',
+                        ' Image too large. Please select a smaller image (max 5MB).',
+                    );
                 } else {
-                    alert.error('Upload failed', e?.message || 'Error uploading image. Please try again.');
+                    alert.error(
+                        'Upload failed',
+                        e?.message || 'Error uploading image. Please try again.',
+                    );
                 }
             }
         }
@@ -134,14 +140,23 @@ export default function Step5Photos({ data, onChange, onPrev, onNext }: Props) {
             title: 'Remove Photo',
             message: 'Are you sure you want to remove this photo?',
             buttons: [
-                {label: 'Cancel', style: 'ghost', onPress: () => {alert.dismiss()}},
-                {label: 'Remove', style: 'danger', onPress: () => {
-                    removeImage(image);
-                    alert.dismiss();
-                }},
-            ]
-        })
-
+                {
+                    label: 'Cancel',
+                    style: 'ghost',
+                    onPress: () => {
+                        alert.dismiss();
+                    },
+                },
+                {
+                    label: 'Remove',
+                    style: 'danger',
+                    onPress: () => {
+                        removeImage(image);
+                        alert.dismiss();
+                    },
+                },
+            ],
+        });
     };
 
     const removeImage = async (image: UploadedImage) => {
@@ -507,7 +522,10 @@ const s = StyleSheet.create({
         borderColor: Colors.border,
     },
     photoIconWrapDone: { backgroundColor: Colors.successLight, borderColor: Colors.success },
-    photoIconWrapError: { backgroundColor: Colors.dangerLight ?? '#FEE2E2', borderColor: Colors.danger },
+    photoIconWrapError: {
+        backgroundColor: Colors.dangerLight ?? '#FEE2E2',
+        borderColor: Colors.danger,
+    },
     photoLabel: {
         fontSize: Typography.md,
         fontWeight: Typography.semiBold,

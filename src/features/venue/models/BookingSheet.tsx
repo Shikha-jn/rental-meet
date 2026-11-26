@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity, Modal, Platform } from 'react
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme/theme';
+import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import { Venue } from '@/features/venue/types/Venue';
 

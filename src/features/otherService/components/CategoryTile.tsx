@@ -1,7 +1,7 @@
-import { Colors, Radii, Spacing, Shadows, Typography } from "@/theme/theme";
-import { TouchableOpacity, View, Text, StyleSheet } from "react-native";
-import Ionicons from "react-native-vector-icons/Ionicons";
-import { CategoryMeta } from "../data/Category";
+import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme';
+import { TouchableOpacity, View, Text, StyleSheet } from 'react-native';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import { CategoryMeta } from '../data/Category';
 export function CategoryTile({
     cat,
     selected,

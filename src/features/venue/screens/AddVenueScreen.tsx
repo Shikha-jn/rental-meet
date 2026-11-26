@@ -12,7 +12,7 @@ import {
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useAlert } from '@/context/AlertContext';
-import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme/theme';
+import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import Step3Amenities from '../components/amenities-info';
 import Step1BasicInfo from '../components/basic-info';

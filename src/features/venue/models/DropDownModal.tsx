@@ -1,4 +1,4 @@
-import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme/theme';
+import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme';
 import { useState } from 'react';
 import { FlatList, Modal, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';

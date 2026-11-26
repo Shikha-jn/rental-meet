@@ -14,7 +14,7 @@ import {
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { NativeBottomTabScreenProps } from '@react-navigation/bottom-tabs/unstable';
 import { useAlert } from '@/context/AlertContext';
-import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme/theme';
+import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme';
 import { OwnerTabParamList } from '@/navigations/tabNavigations/OwnerTabNavigation';
 import { VenueEnquiry } from '../types/VenueEnquiry';
 import { useGetEnquiry } from '../hooks/useVenueEnquiry';
@@ -28,7 +28,12 @@ const FILTERS: EnquiryFilter[] = ['all', 'pending', 'contacted', 'converted', 'c
 
 const STATUS_STYLE: Record<
     Exclude<EnquiryFilter, 'all'>,
-    { label: string; color: string; background: string; icon: React.ComponentProps<typeof Ionicons>['name'] }
+    {
+        label: string;
+        color: string;
+        background: string;
+        icon: React.ComponentProps<typeof Ionicons>['name'];
+    }
 > = {
     pending: {
         label: 'New',
@@ -116,13 +121,7 @@ function StatusBadge({ status }: { status: Exclude<EnquiryFilter, 'all'> }) {
     );
 }
 
-function EnquiryCard({
-    enquiry,
-    onPress,
-}: {
-    enquiry: VenueEnquiry;
-    onPress: () => void;
-}) {
+function EnquiryCard({ enquiry, onPress }: { enquiry: VenueEnquiry; onPress: () => void }) {
     const amount = formatCurrency(enquiry.estimatedAmount);
     const guestCount = enquiry.customerDetails.guestCount ?? enquiry.bookingDetails.guests;
 
@@ -147,7 +146,9 @@ function EnquiryCard({
 
             <View style={styles.venueRow}>
                 <Ionicons name="business-outline" size={15} color={Colors.charcoalLight} />
-                <Text style={styles.venueName} numberOfLines={1}>{getVenueName(enquiry.venue)}</Text>
+                <Text style={styles.venueName} numberOfLines={1}>
+                    {getVenueName(enquiry.venue)}
+                </Text>
             </View>
 
             <View style={styles.detailsRow}>
@@ -165,7 +166,9 @@ function EnquiryCard({
 
             <View style={styles.cardFooter}>
                 <View>
-                    <Text style={styles.eventLabel}>{enquiry.customerDetails.eventType || 'Event enquiry'}</Text>
+                    <Text style={styles.eventLabel}>
+                        {enquiry.customerDetails.eventType || 'Event enquiry'}
+                    </Text>
                     {amount && <Text style={styles.amount}>{amount}</Text>}
                 </View>
                 <View style={styles.viewDetails}>
@@ -188,13 +191,19 @@ function EnquiryDetailsModal({
 
     const openContact = async (scheme: 'tel' | 'mailto', value?: string) => {
         if (!value) {
-            alert.info('Contact unavailable', 'No contact information was provided for this enquiry.');
+            alert.info(
+                'Contact unavailable',
+                'No contact information was provided for this enquiry.',
+            );
             return;
         }
         try {
             const url = `${scheme}:${value}`;
             if (!(await Linking.canOpenURL(url))) {
-                alert.error('Unable to open contact', 'No supported app is available on this device.');
+                alert.error(
+                    'Unable to open contact',
+                    'No supported app is available on this device.',
+                );
                 return;
             }
             await Linking.openURL(url);
@@ -212,14 +221,28 @@ function EnquiryDetailsModal({
     const customer = enquiry.customerDetails;
     const estimatedAmount = formatCurrency(enquiry.estimatedAmount);
     const contactButtons = [
-        { label: 'Call', icon: 'call-outline' as const, scheme: 'tel' as const, value: customer.phone },
-        { label: 'Email', icon: 'mail-outline' as const, scheme: 'mailto' as const, value: customer.email },
+        {
+            label: 'Call',
+            icon: 'call-outline' as const,
+            scheme: 'tel' as const,
+            value: customer.phone,
+        },
+        {
+            label: 'Email',
+            icon: 'mail-outline' as const,
+            scheme: 'mailto' as const,
+            value: customer.email,
+        },
     ];
 
     return (
         <Modal visible transparent animationType="slide" onRequestClose={onClose}>
             <View style={styles.modalBackdrop}>
-                <TouchableOpacity style={styles.modalDismissArea} onPress={onClose} activeOpacity={1} />
+                <TouchableOpacity
+                    style={styles.modalDismissArea}
+                    onPress={onClose}
+                    activeOpacity={1}
+                />
                 <View style={styles.modalSheet}>
                     <View style={styles.modalHandle} />
                     <View style={styles.modalHeader}>
@@ -229,31 +252,86 @@ function EnquiryDetailsModal({
                                 {customer.name || 'Guest'}
                             </Text>
                         </View>
-                        <TouchableOpacity style={styles.closeButton} onPress={onClose} accessibilityLabel="Close enquiry details">
+                        <TouchableOpacity
+                            style={styles.closeButton}
+                            onPress={onClose}
+                            accessibilityLabel="Close enquiry details"
+                        >
                             <Ionicons name="close" size={20} color={Colors.charcoalMid} />
                         </TouchableOpacity>
                     </View>
                     <ScrollView showsVerticalScrollIndicator={false}>
                         <View style={styles.modalVenueCard}>
-                            <Ionicons name="business-outline" size={18} color={Colors.primaryDark} />
+                            <Ionicons
+                                name="business-outline"
+                                size={18}
+                                color={Colors.primaryDark}
+                            />
                             <Text style={styles.modalVenueName}>{getVenueName(enquiry.venue)}</Text>
                         </View>
 
                         <View style={styles.modalSection}>
                             <Text style={styles.modalSectionTitle}>Contact information</Text>
-                            <DetailRow icon="call-outline" label="Phone" value={customer.phone || 'Not provided'} />
-                            <DetailRow icon="mail-outline" label="Email" value={customer.email || 'Not provided'} />
-                            {!!customer.company && <DetailRow icon="briefcase-outline" label="Company" value={customer.company} />}
+                            <DetailRow
+                                icon="call-outline"
+                                label="Phone"
+                                value={customer.phone || 'Not provided'}
+                            />
+                            <DetailRow
+                                icon="mail-outline"
+                                label="Email"
+                                value={customer.email || 'Not provided'}
+                            />
+                            {!!customer.company && (
+                                <DetailRow
+                                    icon="briefcase-outline"
+                                    label="Company"
+                                    value={customer.company}
+                                />
+                            )}
                         </View>
 
                         <View style={styles.modalSection}>
                             <Text style={styles.modalSectionTitle}>Event details</Text>
-                            <DetailRow icon="sparkles-outline" label="Event type" value={customer.eventType || details.purpose || details.bookingType || 'Not specified'} />
-                            <DetailRow icon="calendar-outline" label="Event date" value={formatDate(getDateValue(enquiry))} />
-                            <DetailRow icon="time-outline" label="Timing" value={[details.startTime, details.endTime].filter(Boolean).join(' – ') || details.duration || 'Not specified'} />
-                            <DetailRow icon="people-outline" label="Guests" value={String(customer.guestCount ?? details.guests ?? 'Not specified')} />
+                            <DetailRow
+                                icon="sparkles-outline"
+                                label="Event type"
+                                value={
+                                    customer.eventType ||
+                                    details.purpose ||
+                                    details.bookingType ||
+                                    'Not specified'
+                                }
+                            />
+                            <DetailRow
+                                icon="calendar-outline"
+                                label="Event date"
+                                value={formatDate(getDateValue(enquiry))}
+                            />
+                            <DetailRow
+                                icon="time-outline"
+                                label="Timing"
+                                value={
+                                    [details.startTime, details.endTime]
+                                        .filter(Boolean)
+                                        .join(' – ') ||
+                                    details.duration ||
+                                    'Not specified'
+                                }
+                            />
+                            <DetailRow
+                                icon="people-outline"
+                                label="Guests"
+                                value={String(
+                                    customer.guestCount ?? details.guests ?? 'Not specified',
+                                )}
+                            />
                             {estimatedAmount && (
-                                <DetailRow icon="cash-outline" label="Estimated amount" value={estimatedAmount} />
+                                <DetailRow
+                                    icon="cash-outline"
+                                    label="Estimated amount"
+                                    value={estimatedAmount}
+                                />
                             )}
                         </View>
 
@@ -277,7 +355,10 @@ function EnquiryDetailsModal({
                         {contactButtons.map(button => (
                             <TouchableOpacity
                                 key={button.label}
-                                style={[styles.contactButton, !button.value && styles.contactButtonDisabled]}
+                                style={[
+                                    styles.contactButton,
+                                    !button.value && styles.contactButtonDisabled,
+                                ]}
                                 onPress={() => void openContact(button.scheme, button.value)}
                                 activeOpacity={0.8}
                             >
@@ -292,7 +373,15 @@ function EnquiryDetailsModal({
     );
 }
 
-function DetailRow({ icon, label, value }: { icon: React.ComponentProps<typeof Ionicons>['name']; label: string; value: string }) {
+function DetailRow({
+    icon,
+    label,
+    value,
+}: {
+    icon: React.ComponentProps<typeof Ionicons>['name'];
+    label: string;
+    value: string;
+}) {
     return (
         <View style={styles.detailModalRow}>
             <Ionicons name={icon} size={16} color={Colors.charcoalLight} />
@@ -324,7 +413,10 @@ export default function VenueEnquiryScreen({}: Props) {
                 enquiry.customerDetails.eventType,
                 enquiry.bookingDetails.purpose,
                 getVenueName(enquiry.venue),
-            ].filter(Boolean).join(' ').toLowerCase();
+            ]
+                .filter(Boolean)
+                .join(' ')
+                .toLowerCase();
             return searchContent.includes(query);
         });
     }, [enquiries, filter, search]);
@@ -350,7 +442,9 @@ export default function VenueEnquiryScreen({}: Props) {
                 <View style={styles.headerTitleRow}>
                     <View style={styles.headerTitleCopy}>
                         <Text style={styles.headerTitle}>Venue enquiries</Text>
-                        <Text style={styles.headerSubtitle}>Stay on top of every new event request.</Text>
+                        <Text style={styles.headerSubtitle}>
+                            Stay on top of every new event request.
+                        </Text>
                     </View>
                     <TouchableOpacity
                         style={styles.refreshButton}
@@ -368,12 +462,16 @@ export default function VenueEnquiryScreen({}: Props) {
                     </View>
                     <View style={styles.statDivider} />
                     <View style={styles.statItem}>
-                        <Text style={[styles.statValue, { color: Colors.warning }]}>{counts.pending}</Text>
+                        <Text style={[styles.statValue, { color: Colors.warning }]}>
+                            {counts.pending}
+                        </Text>
                         <Text style={styles.statLabel}>New</Text>
                     </View>
                     <View style={styles.statDivider} />
                     <View style={styles.statItem}>
-                        <Text style={[styles.statValue, { color: Colors.info }]}>{counts.contacted}</Text>
+                        <Text style={[styles.statValue, { color: Colors.info }]}>
+                            {counts.contacted}
+                        </Text>
                         <Text style={styles.statLabel}>Contacted</Text>
                     </View>
                 </View>
@@ -391,7 +489,10 @@ export default function VenueEnquiryScreen({}: Props) {
                         autoCorrect={false}
                     />
                     {!!search && (
-                        <TouchableOpacity onPress={() => setSearch('')} accessibilityLabel="Clear search">
+                        <TouchableOpacity
+                            onPress={() => setSearch('')}
+                            accessibilityLabel="Clear search"
+                        >
                             <Ionicons name="close-circle" size={18} color={Colors.charcoalLight} />
                         </TouchableOpacity>
                     )}
@@ -409,12 +510,29 @@ export default function VenueEnquiryScreen({}: Props) {
                             onPress={() => setFilter(item)}
                             activeOpacity={0.75}
                         >
-                            <Text style={[styles.filterText, filter === item && styles.filterTextActive]}>
-                                {item === 'all' ? 'All' : item.charAt(0).toUpperCase() + item.slice(1)}
+                            <Text
+                                style={[
+                                    styles.filterText,
+                                    filter === item && styles.filterTextActive,
+                                ]}
+                            >
+                                {item === 'all'
+                                    ? 'All'
+                                    : item.charAt(0).toUpperCase() + item.slice(1)}
                             </Text>
                             {item === 'pending' && counts.pending > 0 && (
-                                <View style={[styles.filterCount, filter === item && styles.filterCountActive]}>
-                                    <Text style={[styles.filterCountText, filter === item && styles.filterCountTextActive]}>
+                                <View
+                                    style={[
+                                        styles.filterCount,
+                                        filter === item && styles.filterCountActive,
+                                    ]}
+                                >
+                                    <Text
+                                        style={[
+                                            styles.filterCountText,
+                                            filter === item && styles.filterCountTextActive,
+                                        ]}
+                                    >
                                         {counts.pending}
                                     </Text>
                                 </View>
@@ -445,11 +563,17 @@ export default function VenueEnquiryScreen({}: Props) {
                 ) : isError ? (
                     <View style={styles.stateBox}>
                         <View style={[styles.stateIcon, styles.errorStateIcon]}>
-                            <Ionicons name="cloud-offline-outline" size={28} color={Colors.danger} />
+                            <Ionicons
+                                name="cloud-offline-outline"
+                                size={28}
+                                color={Colors.danger}
+                            />
                         </View>
                         <Text style={styles.stateTitle}>Couldn’t load enquiries</Text>
                         <Text style={styles.stateText}>
-                            {error instanceof Error ? error.message : 'Check your connection and try again.'}
+                            {error instanceof Error
+                                ? error.message
+                                : 'Check your connection and try again.'}
                         </Text>
                         <TouchableOpacity style={styles.retryButton} onPress={() => void refetch()}>
                             <Text style={styles.retryText}>Try again</Text>
@@ -462,7 +586,8 @@ export default function VenueEnquiryScreen({}: Props) {
                         </View>
                         <Text style={styles.stateTitle}>Unexpected enquiry response</Text>
                         <Text style={styles.stateText}>
-                            The server response did not include an enquiry list. Refresh or try again later.
+                            The server response did not include an enquiry list. Refresh or try
+                            again later.
                         </Text>
                         <TouchableOpacity style={styles.retryButton} onPress={() => void refetch()}>
                             <Text style={styles.retryText}>Try again</Text>
@@ -472,13 +597,19 @@ export default function VenueEnquiryScreen({}: Props) {
                     <View style={styles.stateBox}>
                         <View style={styles.stateIcon}>
                             <Ionicons
-                                name={search || filter !== 'all' ? 'search-outline' : 'chatbubbles-outline'}
+                                name={
+                                    search || filter !== 'all'
+                                        ? 'search-outline'
+                                        : 'chatbubbles-outline'
+                                }
                                 size={30}
                                 color={Colors.primaryDark}
                             />
                         </View>
                         <Text style={styles.stateTitle}>
-                            {search || filter !== 'all' ? 'No matching enquiries' : 'No enquiries yet'}
+                            {search || filter !== 'all'
+                                ? 'No matching enquiries'
+                                : 'No enquiries yet'}
                         </Text>
                         <Text style={styles.stateText}>
                             {search || filter !== 'all'
@@ -489,7 +620,11 @@ export default function VenueEnquiryScreen({}: Props) {
                 ) : (
                     visibleEnquiries.map(enquiry => (
                         <EnquiryCard
-                            key={enquiry._id ?? enquiry.enquiryNumber ?? `${enquiry.customerDetails.email}-${String(getDateValue(enquiry))}`}
+                            key={
+                                enquiry._id ??
+                                enquiry.enquiryNumber ??
+                                `${enquiry.customerDetails.email}-${String(getDateValue(enquiry))}`
+                            }
                             enquiry={enquiry}
                             onPress={() => setSelectedEnquiry(enquiry)}
                         />
@@ -497,7 +632,10 @@ export default function VenueEnquiryScreen({}: Props) {
                 )}
                 <View style={styles.bottomSpacer} />
             </ScrollView>
-            <EnquiryDetailsModal enquiry={selectedEnquiry} onClose={() => setSelectedEnquiry(null)} />
+            <EnquiryDetailsModal
+                enquiry={selectedEnquiry}
+                onClose={() => setSelectedEnquiry(null)}
+            />
         </View>
     );
 }
@@ -515,10 +653,21 @@ const styles = StyleSheet.create({
     },
     headerEyebrowRow: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 7 },
     headerDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: Colors.primary },
-    eyebrow: { fontSize: Typography.xs, fontWeight: Typography.extraBold, letterSpacing: 1.8, color: Colors.primaryDark },
+    eyebrow: {
+        fontSize: Typography.xs,
+        fontWeight: Typography.extraBold,
+        letterSpacing: 1.8,
+        color: Colors.primaryDark,
+    },
     headerTitleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     headerTitleCopy: { flex: 1, paddingRight: Spacing.sm },
-    headerTitle: { fontSize: 25, lineHeight: 31, fontWeight: Typography.extraBold, color: Colors.charcoal, letterSpacing: -0.5 },
+    headerTitle: {
+        fontSize: 25,
+        lineHeight: 31,
+        fontWeight: Typography.extraBold,
+        color: Colors.charcoal,
+        letterSpacing: -0.5,
+    },
     headerSubtitle: { fontSize: Typography.sm, color: Colors.charcoalLight, marginTop: 2 },
     refreshButton: {
         width: 42,
@@ -541,7 +690,12 @@ const styles = StyleSheet.create({
     },
     statItem: { alignItems: 'center', flex: 1 },
     statValue: { color: Colors.charcoal, fontSize: 19, fontWeight: Typography.extraBold },
-    statLabel: { color: Colors.charcoalLight, fontSize: Typography.xs, fontWeight: Typography.bold, marginTop: 2 },
+    statLabel: {
+        color: Colors.charcoalLight,
+        fontSize: Typography.xs,
+        fontWeight: Typography.bold,
+        marginTop: 2,
+    },
     statDivider: { width: 1, height: 30, backgroundColor: Colors.border },
     searchBox: {
         height: 48,
@@ -571,7 +725,14 @@ const styles = StyleSheet.create({
     filterPillActive: { backgroundColor: Colors.charcoal, borderColor: Colors.charcoal },
     filterText: { fontSize: Typography.sm, fontWeight: Typography.bold, color: Colors.charcoalMid },
     filterTextActive: { color: Colors.white },
-    filterCount: { minWidth: 18, height: 18, borderRadius: 9, alignItems: 'center', justifyContent: 'center', backgroundColor: Colors.primaryLight },
+    filterCount: {
+        minWidth: 18,
+        height: 18,
+        borderRadius: 9,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: Colors.primaryLight,
+    },
     filterCountActive: { backgroundColor: Colors.primary },
     filterCountText: { fontSize: 9, fontWeight: Typography.extraBold, color: Colors.primaryDark },
     filterCountTextActive: { color: Colors.charcoal },
@@ -587,29 +748,97 @@ const styles = StyleSheet.create({
         ...Shadows.card,
     },
     cardTopRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
-    customerIcon: { width: 42, height: 42, borderRadius: Radii.md, alignItems: 'center', justifyContent: 'center', backgroundColor: Colors.primaryLight },
+    customerIcon: {
+        width: 42,
+        height: 42,
+        borderRadius: Radii.md,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: Colors.primaryLight,
+    },
     customerMain: { flex: 1 },
-    customerName: { fontSize: Typography.md, fontWeight: Typography.extraBold, color: Colors.charcoal },
+    customerName: {
+        fontSize: Typography.md,
+        fontWeight: Typography.extraBold,
+        color: Colors.charcoal,
+    },
     enquiryNumber: { fontSize: Typography.xs, color: Colors.charcoalLight, marginTop: 3 },
-    statusBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 6, borderRadius: Radii.full },
+    statusBadge: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 4,
+        paddingHorizontal: 8,
+        paddingVertical: 6,
+        borderRadius: Radii.full,
+    },
     statusText: { fontSize: 9, fontWeight: Typography.extraBold },
     cardDivider: { height: 1, backgroundColor: Colors.divider, marginVertical: Spacing.md },
     venueRow: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: Spacing.sm },
-    venueName: { flex: 1, fontSize: Typography.base, color: Colors.charcoalMid, fontWeight: Typography.semiBold },
+    venueName: {
+        flex: 1,
+        fontSize: Typography.base,
+        color: Colors.charcoalMid,
+        fontWeight: Typography.semiBold,
+    },
     detailsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.md },
     detailItem: { flexDirection: 'row', alignItems: 'center', gap: 5 },
     detailText: { fontSize: Typography.sm, color: Colors.charcoalLight },
-    cardFooter: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginTop: Spacing.md },
+    cardFooter: {
+        flexDirection: 'row',
+        alignItems: 'flex-end',
+        justifyContent: 'space-between',
+        marginTop: Spacing.md,
+    },
     eventLabel: { fontSize: Typography.sm, fontWeight: Typography.bold, color: Colors.charcoal },
-    amount: { fontSize: Typography.md, color: Colors.primaryDark, fontWeight: Typography.extraBold, marginTop: 3 },
-    viewDetails: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 5, paddingLeft: Spacing.sm },
-    viewDetailsText: { fontSize: Typography.sm, color: Colors.primaryDark, fontWeight: Typography.bold },
+    amount: {
+        fontSize: Typography.md,
+        color: Colors.primaryDark,
+        fontWeight: Typography.extraBold,
+        marginTop: 3,
+    },
+    viewDetails: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 4,
+        paddingVertical: 5,
+        paddingLeft: Spacing.sm,
+    },
+    viewDetailsText: {
+        fontSize: Typography.sm,
+        color: Colors.primaryDark,
+        fontWeight: Typography.bold,
+    },
     stateBox: { alignItems: 'center', paddingHorizontal: Spacing.xl, paddingVertical: 44 },
-    stateIcon: { width: 68, height: 68, borderRadius: 34, alignItems: 'center', justifyContent: 'center', backgroundColor: Colors.primaryLight, marginBottom: Spacing.md },
+    stateIcon: {
+        width: 68,
+        height: 68,
+        borderRadius: 34,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: Colors.primaryLight,
+        marginBottom: Spacing.md,
+    },
     errorStateIcon: { backgroundColor: Colors.dangerLight },
-    stateTitle: { color: Colors.charcoal, fontSize: Typography.lg, fontWeight: Typography.extraBold, textAlign: 'center' },
-    stateText: { color: Colors.charcoalLight, fontSize: Typography.base, lineHeight: 20, textAlign: 'center', marginTop: Spacing.xs },
-    retryButton: { marginTop: Spacing.md, backgroundColor: Colors.primary, borderRadius: Radii.full, paddingVertical: 10, paddingHorizontal: Spacing.xl },
+    stateTitle: {
+        color: Colors.charcoal,
+        fontSize: Typography.lg,
+        fontWeight: Typography.extraBold,
+        textAlign: 'center',
+    },
+    stateText: {
+        color: Colors.charcoalLight,
+        fontSize: Typography.base,
+        lineHeight: 20,
+        textAlign: 'center',
+        marginTop: Spacing.xs,
+    },
+    retryButton: {
+        marginTop: Spacing.md,
+        backgroundColor: Colors.primary,
+        borderRadius: Radii.full,
+        paddingVertical: 10,
+        paddingHorizontal: Spacing.xl,
+    },
     retryText: { color: Colors.white, fontSize: Typography.base, fontWeight: Typography.bold },
     bottomSpacer: { height: 90 },
     modalBackdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(25,22,16,0.48)' },
@@ -624,22 +853,97 @@ const styles = StyleSheet.create({
         paddingBottom: Spacing.xl,
         ...Shadows.floating,
     },
-    modalHandle: { width: 40, height: 4, borderRadius: 2, backgroundColor: Colors.border, alignSelf: 'center', marginBottom: Spacing.md },
-    modalHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: Spacing.md },
+    modalHandle: {
+        width: 40,
+        height: 4,
+        borderRadius: 2,
+        backgroundColor: Colors.border,
+        alignSelf: 'center',
+        marginBottom: Spacing.md,
+    },
+    modalHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        marginBottom: Spacing.md,
+    },
     modalTitleWrap: { flex: 1, paddingRight: Spacing.md },
-    modalEyebrow: { fontSize: Typography.xs, fontWeight: Typography.extraBold, color: Colors.primaryDark, letterSpacing: 1.4 },
-    modalTitle: { fontSize: 22, fontWeight: Typography.extraBold, color: Colors.charcoal, marginTop: 3 },
-    closeButton: { width: 38, height: 38, borderRadius: Radii.full, alignItems: 'center', justifyContent: 'center', backgroundColor: Colors.background },
-    modalVenueCard: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm, borderRadius: Radii.md, padding: Spacing.md, backgroundColor: Colors.primaryHighLight, marginBottom: Spacing.md },
-    modalVenueName: { flex: 1, color: Colors.charcoal, fontWeight: Typography.bold, fontSize: Typography.base },
-    modalSection: { paddingVertical: Spacing.md, borderTopWidth: 1, borderTopColor: Colors.divider },
-    modalSectionTitle: { fontSize: Typography.md, fontWeight: Typography.extraBold, color: Colors.charcoal, marginBottom: Spacing.md },
-    detailModalRow: { flexDirection: 'row', alignItems: 'flex-start', gap: Spacing.sm, marginBottom: Spacing.md },
+    modalEyebrow: {
+        fontSize: Typography.xs,
+        fontWeight: Typography.extraBold,
+        color: Colors.primaryDark,
+        letterSpacing: 1.4,
+    },
+    modalTitle: {
+        fontSize: 22,
+        fontWeight: Typography.extraBold,
+        color: Colors.charcoal,
+        marginTop: 3,
+    },
+    closeButton: {
+        width: 38,
+        height: 38,
+        borderRadius: Radii.full,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: Colors.background,
+    },
+    modalVenueCard: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: Spacing.sm,
+        borderRadius: Radii.md,
+        padding: Spacing.md,
+        backgroundColor: Colors.primaryHighLight,
+        marginBottom: Spacing.md,
+    },
+    modalVenueName: {
+        flex: 1,
+        color: Colors.charcoal,
+        fontWeight: Typography.bold,
+        fontSize: Typography.base,
+    },
+    modalSection: {
+        paddingVertical: Spacing.md,
+        borderTopWidth: 1,
+        borderTopColor: Colors.divider,
+    },
+    modalSectionTitle: {
+        fontSize: Typography.md,
+        fontWeight: Typography.extraBold,
+        color: Colors.charcoal,
+        marginBottom: Spacing.md,
+    },
+    detailModalRow: {
+        flexDirection: 'row',
+        alignItems: 'flex-start',
+        gap: Spacing.sm,
+        marginBottom: Spacing.md,
+    },
     detailModalLabel: { width: 104, fontSize: Typography.sm, color: Colors.charcoalLight },
-    detailModalValue: { flex: 1, fontSize: Typography.sm, fontWeight: Typography.semiBold, color: Colors.charcoal, lineHeight: 18 },
+    detailModalValue: {
+        flex: 1,
+        fontSize: Typography.sm,
+        fontWeight: Typography.semiBold,
+        color: Colors.charcoal,
+        lineHeight: 18,
+    },
     requirementsText: { color: Colors.charcoalMid, fontSize: Typography.base, lineHeight: 21 },
     contactActions: { flexDirection: 'row', gap: Spacing.sm, paddingTop: Spacing.md },
-    contactButton: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, height: 48, borderRadius: Radii.md, backgroundColor: Colors.charcoal },
+    contactButton: {
+        flex: 1,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 7,
+        height: 48,
+        borderRadius: Radii.md,
+        backgroundColor: Colors.charcoal,
+    },
     contactButtonDisabled: { opacity: 0.48 },
-    contactButtonText: { color: Colors.white, fontSize: Typography.base, fontWeight: Typography.bold },
+    contactButtonText: {
+        color: Colors.white,
+        fontSize: Typography.base,
+        fontWeight: Typography.bold,
+    },
 });

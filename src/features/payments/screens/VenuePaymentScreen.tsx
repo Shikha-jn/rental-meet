@@ -12,7 +12,7 @@ import {
     RefreshControl,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Spacing, Colors, Radii, Shadows, Typography, StatusConfig } from '@/theme/theme';
+import { Spacing, Colors, Radii, Shadows, Typography, StatusConfig } from '@/theme';
 import { RawBooking } from '../types/UseVenuePaymentResponse';
 import { NativeBottomTabScreenProps } from '@react-navigation/bottom-tabs/unstable';
 import { OwnerTabParamList } from '@/navigations/tabNavigations/OwnerTabNavigation';

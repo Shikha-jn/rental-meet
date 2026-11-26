@@ -1,7 +1,7 @@
-import { useState, useRef } from "react";
-import { Animated, View, Text, TextInput, TouchableOpacity, StyleSheet } from "react-native";
-import Ionicons from "react-native-vector-icons/Ionicons";
-import { Colors, Spacing, Typography, Radii } from "../../theme/theme";
+import { useState, useRef } from 'react';
+import { Animated, View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import { Colors, Spacing, Typography, Radii } from '../../theme';
 
 interface FieldProps {
     label: string;
@@ -22,15 +22,16 @@ export default function Field({
     label,
     placeholder,
     icon,
-    value, onChangeText,
+    value,
+    onChangeText,
     error,
     keyboardType = 'default',
     autoCapitalize = 'none',
     secureTextEntry = false,
-    trailingIcon, onTrailingPress,
+    trailingIcon,
+    onTrailingPress,
     maxLength,
 }: FieldProps) {
-
     const [focused, setFocused] = useState(false);
     const borderAnim = useRef(new Animated.Value(0)).current;
 
@@ -39,7 +40,7 @@ export default function Field({
         Animated.spring(borderAnim, {
             toValue: 1,
             useNativeDriver: false,
-            speed: 28
+            speed: 28,
         }).start();
     };
     const onBlur = () => {
@@ -47,13 +48,16 @@ export default function Field({
         Animated.spring(borderAnim, {
             toValue: 0,
             useNativeDriver: false,
-            speed: 28
+            speed: 28,
         }).start();
     };
 
     const borderColor = borderAnim.interpolate({
         inputRange: [0, 1],
-        outputRange: [error ? Colors.danger : Colors.border, error ? Colors.danger : Colors.primary],
+        outputRange: [
+            error ? Colors.danger : Colors.border,
+            error ? Colors.danger : Colors.primary,
+        ],
     });
 
     return (
@@ -92,22 +96,17 @@ export default function Field({
             </Animated.View>
             {!!error && (
                 <View style={fStyles.errorRow}>
-                    <Ionicons
-                        name="alert-circle"
-                        size={12}
-                        color={Colors.danger}
-                    />
+                    <Ionicons name="alert-circle" size={12} color={Colors.danger} />
                     <Text style={fStyles.errorText}>{error}</Text>
                 </View>
             )}
-
         </View>
     );
 }
 
 const fStyles = StyleSheet.create({
     wrap: {
-        marginBottom: Spacing.md
+        marginBottom: Spacing.md,
     },
     label: {
         fontSize: 11,
@@ -115,7 +114,7 @@ const fStyles = StyleSheet.create({
         color: Colors.charcoalMid,
         letterSpacing: 0.8,
         textTransform: 'uppercase',
-        marginBottom: 7
+        marginBottom: 7,
     },
     row: {
         flexDirection: 'row',
@@ -125,32 +124,31 @@ const fStyles = StyleSheet.create({
         borderWidth: 1.5,
         borderColor: Colors.border,
         height: 54,
-        paddingHorizontal: Spacing.md
-
+        paddingHorizontal: Spacing.md,
     },
     rowFocused: {
-        backgroundColor: Colors.primaryLight + '44'
+        backgroundColor: Colors.primaryLight + '44',
     },
     icon: {
-        marginRight: Spacing.sm
+        marginRight: Spacing.sm,
     },
     input: {
         flex: 1,
         fontSize: 15,
-        color: Colors.charcoal
+        color: Colors.charcoal,
     },
     trailing: {
-        padding: 4
+        padding: 4,
     },
     errorRow: {
         flexDirection: 'row',
         alignItems: 'center',
         gap: 4,
-        marginTop: 5
+        marginTop: 5,
     },
     errorText: {
         fontSize: 11,
         color: Colors.danger,
-        fontWeight: Typography.semiBold
+        fontWeight: Typography.semiBold,
     },
 });

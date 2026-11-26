@@ -9,7 +9,7 @@ import {
     ViewStyle,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors, Spacing, Shadows, Typography, Radii } from '../../theme/theme';
+import { Colors, Spacing, Shadows, Typography, Radii } from '../../theme';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types

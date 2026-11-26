@@ -19,7 +19,7 @@ import Field from '@/components/UI/InputField';
 import LoadingDots from '@/components/UI/loading-dots';
 import { useAlert } from '@/context/AlertContext';
 import { useAuthStore } from '@/store/useAuthStore';
-import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme/theme';
+import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import { useLogin } from '../hooks/useLogin';
 import { ApiError } from '@/types/ApiError';

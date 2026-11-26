@@ -14,7 +14,7 @@ import {
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '@/types/RootStackParamList';
-import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme/theme';
+import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme';
 import { useGetVendorServices } from '../hooks/useGetVendorServices';
 import { VendorService } from '../types/VendorService';
 import useEntrance from '@/hooks/useEntrance';

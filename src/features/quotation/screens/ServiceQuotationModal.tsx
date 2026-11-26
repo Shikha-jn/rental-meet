@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Share from 'react-native-share';
-import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme/theme';
+import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme';
 import { useAlert } from '@/context/AlertContext';
 import { generatePDF } from 'react-native-html-to-pdf';
 
@@ -333,7 +333,10 @@ export default function ServiceQuotationModal({
      * (e.g. "Save as PDF" / a connected printer) — so this one helper covers
      * both the "Print" and "PDF" buttons without depending on react-native-print.
      */
-    const generateAndSharePDF = async (current: ServiceBookingLite, action: 'download' | 'print') => {
+    const generateAndSharePDF = async (
+        current: ServiceBookingLite,
+        action: 'download' | 'print',
+    ) => {
         const { full } = buildServiceQuotationHTML(
             current,
             svc,

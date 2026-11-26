@@ -11,7 +11,7 @@ import {
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../navigations/RootNavigation';
-import { Colors, Spacing, Radii, Shadows, Typography } from '../theme/theme';
+import { Colors, Spacing, Radii, Shadows, Typography } from '../theme';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
@@ -39,22 +39,36 @@ function PerkChip({
     offsetX: number;
     offsetY: number;
 }) {
-    const fade  = useRef(new Animated.Value(0)).current;
+    const fade = useRef(new Animated.Value(0)).current;
     const slide = useRef(new Animated.Value(12)).current;
     const float = useRef(new Animated.Value(0)).current;
 
     useEffect(() => {
         // Entrance
         Animated.parallel([
-            Animated.timing(fade,  { toValue: 1, delay, duration: 400, useNativeDriver: true }),
-            Animated.spring(slide, { toValue: 0, delay, useNativeDriver: true, speed: 14, bounciness: 8 }),
+            Animated.timing(fade, { toValue: 1, delay, duration: 400, useNativeDriver: true }),
+            Animated.spring(slide, {
+                toValue: 0,
+                delay,
+                useNativeDriver: true,
+                speed: 14,
+                bounciness: 8,
+            }),
         ]).start();
 
         // Gentle float loop
         Animated.loop(
             Animated.sequence([
-                Animated.timing(float, { toValue: -5, duration: 2200 + delay * 0.3, useNativeDriver: true }),
-                Animated.timing(float, { toValue: 0,  duration: 2200 + delay * 0.3, useNativeDriver: true }),
+                Animated.timing(float, {
+                    toValue: -5,
+                    duration: 2200 + delay * 0.3,
+                    useNativeDriver: true,
+                }),
+                Animated.timing(float, {
+                    toValue: 0,
+                    duration: 2200 + delay * 0.3,
+                    useNativeDriver: true,
+                }),
             ]),
         ).start();
     }, []);
@@ -80,26 +94,41 @@ export default function NotAuthenticatedScreen({
     navigation,
     featureLabel,
 }: NotAuthenticatedProps) {
-    const logoFade   = useRef(new Animated.Value(0)).current;
-    const lockSlide  = useRef(new Animated.Value(30)).current;
-    const lockScale  = useRef(new Animated.Value(0.7)).current;
-    const cardSlide  = useRef(new Animated.Value(40)).current;
+    const logoFade = useRef(new Animated.Value(0)).current;
+    const lockSlide = useRef(new Animated.Value(30)).current;
+    const lockScale = useRef(new Animated.Value(0.7)).current;
+    const cardSlide = useRef(new Animated.Value(40)).current;
     const cardOpacity = useRef(new Animated.Value(0)).current;
-    const ringScale  = useRef(new Animated.Value(1)).current;
-    const ringOp     = useRef(new Animated.Value(0.5)).current;
-    const btnScale   = useRef(new Animated.Value(1)).current;
+    const ringScale = useRef(new Animated.Value(1)).current;
+    const ringOp = useRef(new Animated.Value(0.5)).current;
+    const btnScale = useRef(new Animated.Value(1)).current;
 
     useEffect(() => {
         // Staggered entrance
         Animated.sequence([
             Animated.timing(logoFade, { toValue: 1, duration: 300, useNativeDriver: true }),
             Animated.parallel([
-                Animated.spring(lockSlide, { toValue: 0, useNativeDriver: true, speed: 14, bounciness: 10 }),
-                Animated.spring(lockScale, { toValue: 1, useNativeDriver: true, speed: 14, bounciness: 10 }),
+                Animated.spring(lockSlide, {
+                    toValue: 0,
+                    useNativeDriver: true,
+                    speed: 14,
+                    bounciness: 10,
+                }),
+                Animated.spring(lockScale, {
+                    toValue: 1,
+                    useNativeDriver: true,
+                    speed: 14,
+                    bounciness: 10,
+                }),
             ]),
             Animated.parallel([
-                Animated.spring(cardSlide,  { toValue: 0, useNativeDriver: true, speed: 16, bounciness: 7 }),
-                Animated.timing(cardOpacity,{ toValue: 1, duration: 380, useNativeDriver: true }),
+                Animated.spring(cardSlide, {
+                    toValue: 0,
+                    useNativeDriver: true,
+                    speed: 16,
+                    bounciness: 7,
+                }),
+                Animated.timing(cardOpacity, { toValue: 1, duration: 380, useNativeDriver: true }),
             ]),
         ]).start();
 
@@ -107,12 +136,16 @@ export default function NotAuthenticatedScreen({
         Animated.loop(
             Animated.sequence([
                 Animated.parallel([
-                    Animated.timing(ringScale, { toValue: 1.45, duration: 1400, useNativeDriver: true }),
-                    Animated.timing(ringOp,    { toValue: 0,    duration: 1400, useNativeDriver: true }),
+                    Animated.timing(ringScale, {
+                        toValue: 1.45,
+                        duration: 1400,
+                        useNativeDriver: true,
+                    }),
+                    Animated.timing(ringOp, { toValue: 0, duration: 1400, useNativeDriver: true }),
                 ]),
                 Animated.parallel([
                     Animated.timing(ringScale, { toValue: 1, duration: 0, useNativeDriver: true }),
-                    Animated.timing(ringOp,    { toValue: 0.5, duration: 0, useNativeDriver: true }),
+                    Animated.timing(ringOp, { toValue: 0.5, duration: 0, useNativeDriver: true }),
                 ]),
             ]),
         ).start();
@@ -126,7 +159,7 @@ export default function NotAuthenticatedScreen({
     };
 
     const handleRegister = () => navigation.navigate('registerType');
-    const handleBack     = () => {
+    const handleBack = () => {
         if (navigation.canGoBack()) navigation.goBack();
     };
 
@@ -139,7 +172,11 @@ export default function NotAuthenticatedScreen({
             {/* ── Back button ── */}
             {navigation.canGoBack() && (
                 <Animated.View style={[styles.backBtn, { opacity: logoFade }]}>
-                    <TouchableOpacity onPress={handleBack} style={styles.backTouchable} activeOpacity={0.75}>
+                    <TouchableOpacity
+                        onPress={handleBack}
+                        style={styles.backTouchable}
+                        activeOpacity={0.75}
+                    >
                         <Ionicons name="chevron-back" size={20} color={Colors.charcoal} />
                     </TouchableOpacity>
                 </Animated.View>
@@ -147,10 +184,42 @@ export default function NotAuthenticatedScreen({
 
             {/* ── Floating perk chips ── */}
             <View style={styles.chipsLayer} pointerEvents="none">
-                <PerkChip icon="heart"         label="Save Venues"    color="#E11D48"      bg="#FFF1F2" delay={600}  offsetX={16}                    offsetY={SCREEN_HEIGHT * 0.18} />
-                <PerkChip icon="calendar"      label="Bookings"       color={Colors.primary} bg={Colors.primaryLight} delay={750} offsetX={SCREEN_WIDTH - 130} offsetY={SCREEN_HEIGHT * 0.22} />
-                <PerkChip icon="star"          label="Rewards"        color="#F59E0B"      bg="#FFFBEB" delay={900}  offsetX={24}                    offsetY={SCREEN_HEIGHT * 0.60} />
-                <PerkChip icon="notifications" label="Alerts"         color={Colors.warning} bg={Colors.warningLight} delay={1050} offsetX={SCREEN_WIDTH - 112} offsetY={SCREEN_HEIGHT * 0.56} />
+                <PerkChip
+                    icon="heart"
+                    label="Save Venues"
+                    color="#E11D48"
+                    bg="#FFF1F2"
+                    delay={600}
+                    offsetX={16}
+                    offsetY={SCREEN_HEIGHT * 0.18}
+                />
+                <PerkChip
+                    icon="calendar"
+                    label="Bookings"
+                    color={Colors.primary}
+                    bg={Colors.primaryLight}
+                    delay={750}
+                    offsetX={SCREEN_WIDTH - 130}
+                    offsetY={SCREEN_HEIGHT * 0.22}
+                />
+                <PerkChip
+                    icon="star"
+                    label="Rewards"
+                    color="#F59E0B"
+                    bg="#FFFBEB"
+                    delay={900}
+                    offsetX={24}
+                    offsetY={SCREEN_HEIGHT * 0.6}
+                />
+                <PerkChip
+                    icon="notifications"
+                    label="Alerts"
+                    color={Colors.warning}
+                    bg={Colors.warningLight}
+                    delay={1050}
+                    offsetX={SCREEN_WIDTH - 112}
+                    offsetY={SCREEN_HEIGHT * 0.56}
+                />
             </View>
 
             {/* ── Lock hero ── */}
@@ -200,8 +269,8 @@ export default function NotAuthenticatedScreen({
                             : 'You need to\nsign in first'}
                     </Text>
                     <Text style={styles.cardSubtitle}>
-                        Create a free account or sign in to unlock bookings,
-                        saved venues and personalised picks.
+                        Create a free account or sign in to unlock bookings, saved venues and
+                        personalised picks.
                     </Text>
 
                     {/* Divider */}
@@ -227,15 +296,27 @@ export default function NotAuthenticatedScreen({
                         onPress={handleRegister}
                         activeOpacity={0.8}
                     >
-                        <Ionicons name="person-add-outline" size={16} color={Colors.charcoalLight} />
+                        <Ionicons
+                            name="person-add-outline"
+                            size={16}
+                            color={Colors.charcoalLight}
+                        />
                         <Text style={styles.registerBtnText}>Create a free account</Text>
                     </TouchableOpacity>
 
                     {/* Guest continue */}
                     {navigation.canGoBack() && (
-                        <TouchableOpacity onPress={handleBack} style={styles.guestRow} activeOpacity={0.7}>
+                        <TouchableOpacity
+                            onPress={handleBack}
+                            style={styles.guestRow}
+                            activeOpacity={0.7}
+                        >
                             <Text style={styles.guestText}>Continue browsing as guest</Text>
-                            <Ionicons name="chevron-forward" size={13} color={Colors.charcoalLight} />
+                            <Ionicons
+                                name="chevron-forward"
+                                size={13}
+                                color={Colors.charcoalLight}
+                            />
                         </TouchableOpacity>
                     )}
                 </View>
@@ -286,10 +367,12 @@ const styles = StyleSheet.create({
         left: Spacing.lg,
     },
     backTouchable: {
-        width: 40, height: 40,
+        width: 40,
+        height: 40,
         borderRadius: Radii.md,
         backgroundColor: Colors.surface,
-        alignItems: 'center', justifyContent: 'center',
+        alignItems: 'center',
+        justifyContent: 'center',
         ...Shadows.card,
     },
 
@@ -309,8 +392,11 @@ const styles = StyleSheet.create({
         ...Shadows.card,
     },
     chipIconWrap: {
-        width: 22, height: 22, borderRadius: 6,
-        alignItems: 'center', justifyContent: 'center',
+        width: 22,
+        height: 22,
+        borderRadius: 6,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
     chipLabel: {
         fontSize: 11,
@@ -335,17 +421,23 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(245,166,35,0.06)',
     },
     lockRingOuter: {
-        width: 96, height: 96, borderRadius: 48,
+        width: 96,
+        height: 96,
+        borderRadius: 48,
         backgroundColor: Colors.surface,
-        alignItems: 'center', justifyContent: 'center',
+        alignItems: 'center',
+        justifyContent: 'center',
         borderWidth: 1.5,
         borderColor: Colors.primaryBorder,
         ...Shadows.header,
     },
     lockRingInner: {
-        width: 72, height: 72, borderRadius: 36,
+        width: 72,
+        height: 72,
+        borderRadius: 36,
         backgroundColor: Colors.primaryLight,
-        alignItems: 'center', justifyContent: 'center',
+        alignItems: 'center',
+        justifyContent: 'center',
     },
 
     // Card
@@ -410,9 +502,12 @@ const styles = StyleSheet.create({
         letterSpacing: 0.3,
     },
     signInBtnArrow: {
-        width: 30, height: 30, borderRadius: 15,
+        width: 30,
+        height: 30,
+        borderRadius: 15,
         backgroundColor: Colors.surface,
-        alignItems: 'center', justifyContent: 'center',
+        alignItems: 'center',
+        justifyContent: 'center',
     },
 
     // Register

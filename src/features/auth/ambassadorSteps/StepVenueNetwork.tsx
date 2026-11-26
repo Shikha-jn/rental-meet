@@ -2,10 +2,13 @@ import { View, Text, StyleSheet } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import SelectableCard from '../components/SelectableCard';
 import SelectField from '../components/SelectField';
-import { Colors, Spacing, Typography } from '@/theme/theme';
+import { Colors, Spacing, Typography } from '@/theme';
 import { AmbassadorRegistration, VenueNetwork } from '../types/AmbassadarRegister';
 import { FieldErrors } from '../validation/ambassadorValidation';
-import { VENUES_PER_DAY_OPTIONS, VENUES_PER_MONTH_OPTIONS } from '../validation/createAmbassadorForm';
+import {
+    VENUES_PER_DAY_OPTIONS,
+    VENUES_PER_MONTH_OPTIONS,
+} from '../validation/createAmbassadorForm';
 
 interface StepVenueNetworkProps {
     data: AmbassadorRegistration;

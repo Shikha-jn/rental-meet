@@ -19,7 +19,7 @@ import {
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Clipboard from '@react-native-clipboard/clipboard';
 
-import { Colors, Typography, Spacing, Radii, Shadows } from '@theme/theme';
+import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme';
 import { useGetAmbassadorProfile, useUpdateAmbassadorProfile } from '../hooks/useAmbassador';
 import { NativeBottomTabScreenProps } from '@react-navigation/bottom-tabs/unstable';
 import { AmbassadorTabParamList } from '@/navigations/tabNavigations/AmbassadorTabNavigation';

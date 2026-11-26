@@ -16,7 +16,7 @@ import {
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '@/types/RootStackParamList';
-import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme/theme';
+import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme';
 import { useAlert } from '@/context/AlertContext';
 import Loader from '@/components/UI/loader';
 import {

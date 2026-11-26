@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
-import { Colors, Spacing, Radii, Typography } from '@/theme/theme';
+import { Colors, Spacing, Radii, Typography } from '@/theme';
 import { VendorService } from '@/features/otherService/types/VendorService';
 import Field from '@/components/UI/InputField';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -46,7 +46,6 @@ export default function Step1Contact({ data, onChange }: Props) {
             contentContainerStyle={s.container}
             keyboardShouldPersistTaps="handled"
         >
-
             {/* ── Full Name ────────────────────────────────────────────── */}
             <Field
                 label="Full Name *"
@@ -203,7 +202,7 @@ const s = StyleSheet.create({
     },
 
     // Layout
-    rowWrap: { flexDirection: "column", gap: Spacing.md },
+    rowWrap: { flexDirection: 'column', gap: Spacing.md },
     fieldWrap: { marginBottom: Spacing.lg },
 
     // Label

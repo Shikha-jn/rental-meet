@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Animated } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors, Spacing, Typography } from '@/theme/theme';
+import { Colors, Spacing, Typography } from '@/theme';
 
 interface StepIndicatorProps {
     steps: string[];

@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme/theme';
+import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import { useAlert } from '@/context/AlertContext';
 import { VendorService } from '@/features/otherService/types/VendorService';
@@ -1387,4 +1387,3 @@ const s = StyleSheet.create({
     },
     bookBtnText: { fontSize: 15, fontWeight: Typography.extraBold, color: Colors.white },
 });
-    

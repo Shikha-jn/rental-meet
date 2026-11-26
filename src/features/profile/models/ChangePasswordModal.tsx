@@ -15,7 +15,7 @@ import Field from '@/components/UI/InputField';
 import LoadingDots from '@/components/UI/loading-dots';
 import PasswordStrength from '@/components/UI/password-strength-bar';
 import { useAlert } from '@/context/AlertContext';
-import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme/theme';
+import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme';
 import { ApiError } from '@/types/ApiError';
 
 interface ChangePasswordPayload {

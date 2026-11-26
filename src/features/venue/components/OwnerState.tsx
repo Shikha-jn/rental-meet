@@ -1,4 +1,4 @@
-import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme/theme';
+import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme';
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
 
 export type OwnerStatConfig = {
@@ -57,5 +57,4 @@ const styles = StyleSheet.create({
         color: Colors.charcoalLight,
         textAlign: 'center',
     },
-    
 });

@@ -1,6 +1,6 @@
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors, Radii, Spacing, Typography } from '@/theme/theme';
+import { Colors, Radii, Spacing, Typography } from '@/theme';
 
 interface SelectableCardProps {
     label: string;

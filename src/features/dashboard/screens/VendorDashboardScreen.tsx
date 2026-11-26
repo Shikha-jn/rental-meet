@@ -14,7 +14,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { NativeBottomTabScreenProps } from '@react-navigation/bottom-tabs/unstable';
 import { useAlert } from '@/context/AlertContext';
 import { useAuthStore } from '@/store/useAuthStore';
-import { Spacing, Colors, Radii, Shadows, Typography } from '@/theme/theme';
+import { Spacing, Colors, Radii, Shadows, Typography } from '@/theme';
 import { VendorTabParamList } from '@/navigations/tabNavigations/VendorTabNavigation';
 import { ServiceBooking } from '@/features/booking/types/ServiceBooking';
 import { useVendorStats } from '../hooks/useVendorDashboard';
@@ -483,7 +483,7 @@ export default function VendorDashboardScreen({ navigation }: Props) {
                                 key={action.label}
                                 style={s.quickActionBtn}
                                 activeOpacity={0.8}
-                                onPress={()=>action.fn()}
+                                onPress={() => action.fn()}
                             >
                                 <View style={[s.quickActionIcon, { backgroundColor: action.bg }]}>
                                     <Ionicons

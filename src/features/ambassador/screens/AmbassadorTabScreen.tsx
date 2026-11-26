@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { View, Text, StyleSheet, Animated, TouchableOpacity, Easing } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors, Spacing, Typography, Radii, Shadows } from '@/theme/theme';
+import { Colors, Spacing, Typography, Radii, Shadows } from '@/theme';
 import AmbassadorLeaderboardScreen from '../components/AmbassadorLeaderboardScreen';
 import ChallengesPowerStreaksScreen from '../components/ChallengesPowerStreakScreen';
 import EarningsWalletScreen from '../components/EarningWalletScreen';
@@ -133,7 +133,6 @@ function AmbassadorTabBar({
 // ── Screen ────────────────────────────────────────────────────────────────────
 type AmbassadorTopTabScreenProps = NativeBottomTabScreenProps<AmbassadorTabParamList, 'statics'>;
 export default function AmbassadorTabsScreen({ navigation }: AmbassadorTopTabScreenProps) {
-    
     const headerFade = useRef(new Animated.Value(0)).current;
     const heroSlide = useRef(new Animated.Value(-16)).current;
 
@@ -149,7 +148,6 @@ export default function AmbassadorTabsScreen({ navigation }: AmbassadorTopTabScr
         ]).start();
     }, []);
 
-   
     const [activeIndex, setActiveIndex] = useState(0);
     const contentOpacity = useRef(new Animated.Value(1)).current;
     const contentTranslate = useRef(new Animated.Value(0)).current;
@@ -247,7 +245,7 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: Colors.background,
-        marginBottom: Spacing.xxl *3,
+        marginBottom: Spacing.xxl * 3,
     },
     tabsContainer: {
         flex: 1,

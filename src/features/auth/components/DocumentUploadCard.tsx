@@ -2,7 +2,7 @@ import { View, Text, TouchableOpacity, StyleSheet, Image, Alert, Platform } from
 import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
 import { PermissionsAndroid } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors, Radii, Spacing, Typography } from '@/theme/theme';
+import { Colors, Radii, Spacing, Typography } from '@/theme';
 import { useAlert } from '@/context/AlertContext';
 
 interface DocumentUploadCardProps {
@@ -45,7 +45,6 @@ export default function DocumentUploadCard({
     };
 
     const handleCameraCapture = async () => {
-
         try {
             const result = await launchCamera({ ...PICKER_OPTIONS, saveToPhotos: false });
             if (result.didCancel) return;
@@ -65,17 +64,23 @@ export default function DocumentUploadCard({
             title: 'How would you like to add this document?',
             message: 'You can either take a new photo or choose an existing one from your gallery.',
             buttons: [
-                { label: 'Camera', onPress:()=>{ 
-                    handleCameraCapture(); 
-                    alert.dismiss();
-                } },
-                { label: 'Gallery ', onPress:()=>{ 
-                    handleGalleryPick(); 
-                    alert.dismiss();
-                } },
+                {
+                    label: 'Camera',
+                    onPress: () => {
+                        handleCameraCapture();
+                        alert.dismiss();
+                    },
+                },
+                {
+                    label: 'Gallery ',
+                    onPress: () => {
+                        handleGalleryPick();
+                        alert.dismiss();
+                    },
+                },
                 { label: 'Cancel', onPress: () => alert.dismiss(), style: 'danger' },
             ],
-        })
+        });
     };
 
     return (

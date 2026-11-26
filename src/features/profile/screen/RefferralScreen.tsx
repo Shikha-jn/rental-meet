@@ -11,7 +11,7 @@ import {
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme/theme';
+import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme';
 import { useGetMyProfile } from '../hooks/useGetMyProfile';
 import { useAlert } from '@/context/AlertContext';
 import { RootStackParamList } from '@/types/RootStackParamList';
@@ -176,7 +176,7 @@ export default function ReferralScreen({ navigation }: ReferralScreenProps) {
                 {!!user.referrals?.length && (
                     <View style={styles.howCard}>
                         <Text style={styles.howTitle}>Your Referrals</Text>
-                        {user.referrals.map((r:any, i:any) => (
+                        {user.referrals.map((r: any, i: any) => (
                             <View
                                 key={`${r.user}-${i}`}
                                 style={[

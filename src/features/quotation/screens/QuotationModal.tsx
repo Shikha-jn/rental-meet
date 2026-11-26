@@ -14,7 +14,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 // @ts-ignore
 import { generatePDF } from 'react-native-html-to-pdf';
 import Share from 'react-native-share';
-import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme/theme';
+import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme';
 import { Venue } from '@/features/venue/types/Venue';
 import { SelectedAmenityItem } from '@/features/venue/models/BookingSheet';
 import { PlatformSettings } from '@/features/booking/types/PlatformSettings';

@@ -1,6 +1,6 @@
-import { useRef, useEffect } from "react";
-import { Animated, View } from "react-native";
-import { Colors } from "../../theme/theme";
+import { useRef, useEffect } from 'react';
+import { Animated, View } from 'react-native';
+import { Colors } from '../../theme';
 
 export default function LoadingDots() {
     const dot0 = useRef(new Animated.Value(0)).current;
@@ -15,10 +15,10 @@ export default function LoadingDots() {
                     Animated.delay(delay),
                     Animated.timing(dot, { toValue: -6, duration: 280, useNativeDriver: true }),
                     Animated.timing(dot, { toValue: 0, duration: 280, useNativeDriver: true }),
-                ])
+                ]),
             );
         dots.forEach((d, i) => pulse(d, i * 140).start());
-        return () => dots.forEach((d) => d.stopAnimation());
+        return () => dots.forEach(d => d.stopAnimation());
     }, []);
 
     return (
@@ -27,7 +27,9 @@ export default function LoadingDots() {
                 <Animated.View
                     key={i}
                     style={{
-                        width: 7, height: 7, borderRadius: 4,
+                        width: 7,
+                        height: 7,
+                        borderRadius: 4,
                         backgroundColor: Colors.white,
                         transform: [{ translateY: d }],
                     }}

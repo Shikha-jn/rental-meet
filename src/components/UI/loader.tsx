@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Animated, Easing, ViewStyle } from 'react-native';
-import { Colors, Typography, Spacing, Shadows } from '../../theme/theme';
+import { Colors, Typography, Spacing, Shadows } from '../../theme';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types

@@ -1,4 +1,4 @@
-import { Colors } from "@/theme/theme";
+import { Colors } from "@/theme";
 
 export type CategoryMeta = { key: string; label: string; icon: string; color: string; bg: string };
 

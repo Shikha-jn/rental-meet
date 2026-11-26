@@ -9,7 +9,7 @@ import {
     StatusBar,
     Platform,
 } from 'react-native';
-import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme/theme';
+import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme';
 import { useAuthStore } from '@/store/useAuthStore';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '@/types/RootStackParamList';
@@ -43,8 +43,8 @@ export default function SplashScreen2({ navigation }: SplashScreenProps) {
 
     useEffect(() => {
         handleNavigation();
-    },[]);
-    
+    }, []);
+
     useEffect(() => {
         StatusBar.setBarStyle('light-content');
         if (Platform.OS === 'android') {

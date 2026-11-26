@@ -23,7 +23,7 @@ import LoadingDots from '@/components/UI/loading-dots';
 import PasswordStrength from '@/components/UI/password-strength-bar';
 import { useAlert } from '@/context/AlertContext';
 import { useAuthStore } from '@/store/useAuthStore';
-import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme/theme';
+import { Colors, Typography, Spacing, Radii, Shadows } from '@/theme';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import { ROLE_META } from '../data/RoleMetaData';
 import { useRegister } from '../hooks/useRegister';
@@ -350,7 +350,7 @@ export default function RegisterScreen({ navigation, route }: registerProps) {
     };
 
     // ── Build the payload shared by both the single-step and 2-step flows ─────
-    const buildRegisterData = async() => {
+    const buildRegisterData = async () => {
         const deviceId = await DeviceInfo.getUniqueId();
         const base = {
             name: fullName,
@@ -358,7 +358,7 @@ export default function RegisterScreen({ navigation, route }: registerProps) {
             phone,
             password,
             referralCode: referralCode.trim() || undefined,
-            deviceId: deviceId
+            deviceId: deviceId,
         };
 
         return role === 'customer'
@@ -410,7 +410,7 @@ export default function RegisterScreen({ navigation, route }: registerProps) {
     };
 
     // ── Submit: customer step 1 → creates the account, then advances to step 2 ─
-    const handleContinueToKyc = async() => {
+    const handleContinueToKyc = async () => {
         const e = validate();
         setErrors(e);
         if (Object.keys(e).length > 0) {

@@ -1,5 +1,5 @@
 import { VendorService } from '@/features/otherService/types/VendorService';
-import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme/theme';
+import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme';
 import { useRef, useEffect } from 'react';
 import { Animated, TouchableOpacity, Text, View, Image, StyleSheet } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';

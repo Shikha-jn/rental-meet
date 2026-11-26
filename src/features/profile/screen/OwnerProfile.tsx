@@ -15,7 +15,7 @@ import { NativeBottomTabScreenProps } from '@react-navigation/bottom-tabs/unstab
 import { useAlert } from '@/context/AlertContext';
 import { OwnerTabParamList } from '@/navigations/tabNavigations/OwnerTabNavigation';
 import { useAuthStore } from '@/store/useAuthStore';
-import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme/theme';
+import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import { User } from '../types/User';
 import { useGetMyProfile } from '../hooks/useGetMyProfile';
@@ -283,7 +283,7 @@ export default function ProfileScreen({ navigation }: ProfileProps) {
             iconBg: Colors.warningLight,
             title: 'Enquires',
             subtitle: 'View enquires regarding venue.',
-            onPress: () => rootNav.navigate('enquires')
+            onPress: () => rootNav.navigate('enquires'),
         },
         {
             id: 'quotations',
@@ -623,9 +623,9 @@ export default function ProfileScreen({ navigation }: ProfileProps) {
                 </View>
 
                 <MenuSection title="ACCOUNT" items={accountItems} />
-                <MenuSection title="QUICK ACTION" items={quickActions}/>
+                <MenuSection title="QUICK ACTION" items={quickActions} />
                 <MenuSection title="PREFERENCES" items={preferenceItems} />
-                
+
                 <View style={styles.menuSection}>
                     <Text style={styles.menuSectionLabel}>ACCOUNT ACTIONS</Text>
                     <View style={styles.menuSectionCard}>

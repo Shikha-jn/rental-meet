@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet } from 'react-native';
 import SelectField from '../components/SelectField';
 import Checkbox from '../components/Checkbox';
-import { Colors, Spacing, Typography } from '@/theme/theme';
+import { Colors, Spacing, Typography } from '@/theme';
 import Field from '@/components/UI/InputField';
 import { AmbassadorRegistration } from '../types/AmbassadarRegister';
 import { FieldErrors } from '../validation/ambassadorValidation';
@@ -92,7 +92,10 @@ export default function StepProfessionalBackground({
                 <Checkbox
                     checked={professionalDetails.salesMarketingExperience}
                     onToggle={() =>
-                        setProfessional('salesMarketingExperience', !professionalDetails.salesMarketingExperience)
+                        setProfessional(
+                            'salesMarketingExperience',
+                            !professionalDetails.salesMarketingExperience,
+                        )
                     }
                     label="I have Sales / Marketing Experience"
                 />
@@ -117,7 +120,7 @@ const styles = StyleSheet.create({
         fontWeight: Typography.extraBold,
         color: Colors.charcoal,
         marginBottom: Spacing.xxl,
-        paddingBottom: Spacing.lg
+        paddingBottom: Spacing.lg,
     },
     pairRow: { flexDirection: 'column', gap: Spacing.md },
     pairItem: { flex: 1 },

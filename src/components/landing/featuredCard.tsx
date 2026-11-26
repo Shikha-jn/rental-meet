@@ -8,7 +8,7 @@ import {
     Image,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Spacing, Colors, Radii, Shadows, Typography } from '../../theme/theme';
+import { Spacing, Colors, Radii, Shadows, Typography } from '../../theme';
 import { useRef } from 'react';
 import useEntrance from '../../hooks/useEntrance';
 import { Venue } from '@/features/venue/types/Venue';
@@ -226,7 +226,12 @@ export default function FeaturedCard({
                 onPressOut={onOut}
             >
                 <Animated.View
-                    style={[fc.card, { transform: [{ scale }] }, isInactive && fc.cardInactive, {height: status==='rejected' ? 280 : CARD_H}]}
+                    style={[
+                        fc.card,
+                        { transform: [{ scale }] },
+                        isInactive && fc.cardInactive,
+                        { height: status === 'rejected' ? 280 : CARD_H },
+                    ]}
                 >
                     {/* ── Left: Featured image ── */}
                     <View style={fc.featuredWrap}>

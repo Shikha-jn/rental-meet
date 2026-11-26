@@ -13,7 +13,7 @@ import {
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useAlert } from '@/context/AlertContext';
-import { Colors, Spacing, Typography, Radii, Shadows } from '@/theme/theme';
+import { Colors, Spacing, Typography, Radii, Shadows } from '@/theme';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import Step3Amenities from '../components/amenities-info';
 import Step1BasicInfo from '../components/basic-info';
@@ -276,17 +276,13 @@ function venueToFormData(v: Venue, defaults: VenueFormData): VenueFormData {
                 minPax: p.perPax?.withoutFood?.minPax ? String(p.perPax.withoutFood.minPax) : '',
             },
             breakfastOnly: {
-                rate: p.perPax?.breakfastOnly?.rate
-                    ? String(p.perPax.breakfastOnly.rate)
-                    : '',
+                rate: p.perPax?.breakfastOnly?.rate ? String(p.perPax.breakfastOnly.rate) : '',
                 minPax: p.perPax?.breakfastOnly?.minPax
                     ? String(p.perPax.breakfastOnly.minPax)
                     : '',
             },
             breakfastLunch: {
-                rate: p.perPax?.breakfastLunch?.rate
-                    ? String(p.perPax.breakfastLunch.rate)
-                    : '',
+                rate: p.perPax?.breakfastLunch?.rate ? String(p.perPax.breakfastLunch.rate) : '',
                 minPax: p.perPax?.breakfastLunch?.minPax
                     ? String(p.perPax.breakfastLunch.minPax)
                     : '',

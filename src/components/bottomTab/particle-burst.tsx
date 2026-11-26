@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from 'react';
-import {  StyleSheet, Animated } from 'react-native';
-import { Colors } from '../../theme/theme';
+import { StyleSheet, Animated } from 'react-native';
+import { Colors } from '../../theme';
 
 interface Particle {
     angle: number; // radians

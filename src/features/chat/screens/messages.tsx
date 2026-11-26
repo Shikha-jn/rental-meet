@@ -1,4 +1,4 @@
-import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme/theme';
+import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme';
 import React, { useState, useRef, useEffect } from 'react';
 import {
     View,

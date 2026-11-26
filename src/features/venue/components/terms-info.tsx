@@ -8,7 +8,7 @@ import {
     ActivityIndicator,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../../theme/theme';
+import { Colors, Typography, Spacing, Radii, Shadows } from '../../../theme';
 import { StepHeader } from '../../../components/UI/shared-components';
 import { VenueFormData } from '../types/VenueFormData';
 import { useTermsCondition } from '@/features/booking/hooks/useTermsCondition';
@@ -145,54 +145,66 @@ export default function Step7Terms({
                     placeholder="e.g. Outside food is not permitted"
                     icon="restaurant-outline"
                     value={data.rulesAndPolicies.foodPolicy}
-                    onChangeText={foodPolicy => set({
-                        rulesAndPolicies: { ...data.rulesAndPolicies, foodPolicy },
-                    })}
+                    onChangeText={foodPolicy =>
+                        set({
+                            rulesAndPolicies: { ...data.rulesAndPolicies, foodPolicy },
+                        })
+                    }
                 />
                 <Field
                     label="Outside vendors"
                     placeholder="Rules for decorators, DJs, and other vendors"
                     icon="people-outline"
                     value={data.rulesAndPolicies.outsideVendors}
-                    onChangeText={outsideVendors => set({
-                        rulesAndPolicies: { ...data.rulesAndPolicies, outsideVendors },
-                    })}
+                    onChangeText={outsideVendors =>
+                        set({
+                            rulesAndPolicies: { ...data.rulesAndPolicies, outsideVendors },
+                        })
+                    }
                 />
                 <Field
                     label="Decorations"
                     placeholder="Decoration guidelines or restrictions"
                     icon="color-palette-outline"
                     value={data.rulesAndPolicies.decoration}
-                    onChangeText={decoration => set({
-                        rulesAndPolicies: { ...data.rulesAndPolicies, decoration },
-                    })}
+                    onChangeText={decoration =>
+                        set({
+                            rulesAndPolicies: { ...data.rulesAndPolicies, decoration },
+                        })
+                    }
                 />
                 <Field
                     label="Music & noise"
                     placeholder="Music timings and noise limits"
                     icon="musical-notes-outline"
                     value={data.rulesAndPolicies.musicNoise}
-                    onChangeText={musicNoise => set({
-                        rulesAndPolicies: { ...data.rulesAndPolicies, musicNoise },
-                    })}
+                    onChangeText={musicNoise =>
+                        set({
+                            rulesAndPolicies: { ...data.rulesAndPolicies, musicNoise },
+                        })
+                    }
                 />
                 <Field
                     label="Alcohol"
                     placeholder="Alcohol policy"
                     icon="wine-outline"
                     value={data.rulesAndPolicies.alcohol}
-                    onChangeText={alcohol => set({
-                        rulesAndPolicies: { ...data.rulesAndPolicies, alcohol },
-                    })}
+                    onChangeText={alcohol =>
+                        set({
+                            rulesAndPolicies: { ...data.rulesAndPolicies, alcohol },
+                        })
+                    }
                 />
                 <Field
                     label="Pets"
                     placeholder="Pet policy"
                     icon="paw-outline"
                     value={data.rulesAndPolicies.pets}
-                    onChangeText={pets => set({
-                        rulesAndPolicies: { ...data.rulesAndPolicies, pets },
-                    })}
+                    onChangeText={pets =>
+                        set({
+                            rulesAndPolicies: { ...data.rulesAndPolicies, pets },
+                        })
+                    }
                 />
             </View>
 

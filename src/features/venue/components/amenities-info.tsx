@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors, Typography, Spacing, Radii } from '../../../theme/theme';
+import { Colors, Typography, Spacing, Radii } from '../../../theme';
 import Field from '../../../components/UI/InputField';
 import {
     StepHeader,
@@ -147,458 +147,525 @@ export default function Step3Amenities({
             {/* <StepHeader title="Step 3: Amenities" current={3} /> */}
 
             {(section === 'all' || section === 'amenities') && (
-            <>
-            {/* ── Basic Amenities ── */}
-            <SectionCard accentColor={Colors.primary}>
-                <SectionTitle
-                    icon="star-outline"
-                    title="Basic Amenities"
-                    subtitle="Select amenities and specify if they are included or paid"
-                />
-                {data.basic.map((item, idx) => (
-                    <View key={item.id} style={[s.amenCard, item.selected && s.amenCardActive]}>
-                        <TouchableOpacity
-                            style={s.amenRow}
-                            onPress={() =>
-                                !item.locked && updateBasic(idx, { selected: !item.selected })
-                            }
-                            activeOpacity={item.locked ? 1 : 0.75}
-                        >
-                            {/* Checkbox */}
+                <>
+                    {/* ── Basic Amenities ── */}
+                    <SectionCard accentColor={Colors.primary}>
+                        <SectionTitle
+                            icon="star-outline"
+                            title="Basic Amenities"
+                            subtitle="Select amenities and specify if they are included or paid"
+                        />
+                        {data.basic.map((item, idx) => (
                             <View
-                                style={[
-                                    s.checkbox,
-                                    item.selected && s.checkboxActive,
-                                    item.locked && s.checkboxLocked,
-                                ]}
+                                key={item.id}
+                                style={[s.amenCard, item.selected && s.amenCardActive]}
                             >
-                                {item.locked ? (
-                                    <Ionicons name="lock-closed" size={10} color={Colors.white} />
-                                ) : (
-                                    item.selected && (
-                                        <Ionicons name="checkmark" size={11} color={Colors.white} />
-                                    )
+                                <TouchableOpacity
+                                    style={s.amenRow}
+                                    onPress={() =>
+                                        !item.locked &&
+                                        updateBasic(idx, { selected: !item.selected })
+                                    }
+                                    activeOpacity={item.locked ? 1 : 0.75}
+                                >
+                                    {/* Checkbox */}
+                                    <View
+                                        style={[
+                                            s.checkbox,
+                                            item.selected && s.checkboxActive,
+                                            item.locked && s.checkboxLocked,
+                                        ]}
+                                    >
+                                        {item.locked ? (
+                                            <Ionicons
+                                                name="lock-closed"
+                                                size={10}
+                                                color={Colors.white}
+                                            />
+                                        ) : (
+                                            item.selected && (
+                                                <Ionicons
+                                                    name="checkmark"
+                                                    size={11}
+                                                    color={Colors.white}
+                                                />
+                                            )
+                                        )}
+                                    </View>
+
+                                    <Text style={[s.amenText, item.selected && s.amenTextActive]}>
+                                        {item.name}
+                                    </Text>
+
+                                    {item.locked && (
+                                        <View style={s.lockedBadge}>
+                                            <Ionicons
+                                                name="shield-checkmark"
+                                                size={11}
+                                                color={Colors.danger}
+                                            />
+                                            <Text style={s.lockedBadgeText}>
+                                                Included (Default)
+                                            </Text>
+                                        </View>
+                                    )}
+                                </TouchableOpacity>
+
+                                {/* Pricing — only for non-locked selected items */}
+                                {item.selected && !item.locked && (
+                                    <View style={s.amenExpanded}>
+                                        <View style={s.radioRow}>
+                                            <PricingRadio
+                                                value={item.type}
+                                                onChange={v =>
+                                                    updateBasic(idx, {
+                                                        type: v,
+                                                        rate: v === 'Included' ? '' : item.rate,
+                                                        maxQuantity:
+                                                            v === 'Included'
+                                                                ? ''
+                                                                : item.maxQuantity,
+                                                    })
+                                                }
+                                            />
+                                            {item.type === 'Paid' && (
+                                                <View style={s.rateRow}>
+                                                    <Text style={s.rateLabel}>Rate:</Text>
+                                                    <View style={s.rateInputBox}>
+                                                        <Text style={s.rupee}>₹</Text>
+                                                        <TextInput
+                                                            style={s.rateInputText}
+                                                            placeholder="0"
+                                                            placeholderTextColor={
+                                                                Colors.charcoalLight
+                                                            }
+                                                            value={item.rate}
+                                                            onChangeText={v =>
+                                                                updateBasic(idx, { rate: v })
+                                                            }
+                                                            keyboardType="numeric"
+                                                        />
+                                                    </View>
+                                                    <View style={s.miniPickerWrap}>
+                                                        <RateTypePicker
+                                                            value={item.rateType}
+                                                            onChange={v =>
+                                                                updateBasic(idx, { rateType: v })
+                                                            }
+                                                        />
+                                                    </View>
+                                                </View>
+                                            )}
+                                        </View>
+                                        {item.type === 'Paid' && (
+                                            <View style={[s.rateRow, { marginTop: Spacing.xs }]}>
+                                                <Text style={s.rateLabel}>Max:</Text>
+                                                <View style={s.rateInputBox}>
+                                                    <TextInput
+                                                        style={s.rateInputText}
+                                                        placeholder="Unlimited"
+                                                        placeholderTextColor={Colors.charcoalLight}
+                                                        value={item.maxQuantity}
+                                                        onChangeText={v =>
+                                                            updateBasic(idx, { maxQuantity: v })
+                                                        }
+                                                        keyboardType="numeric"
+                                                    />
+                                                </View>
+                                            </View>
+                                        )}
+                                    </View>
                                 )}
                             </View>
+                        ))}
+                    </SectionCard>
+                </>
+            )}
 
-                            <Text style={[s.amenText, item.selected && s.amenTextActive]}>
-                                {item.name}
-                            </Text>
-
-                            {item.locked && (
-                                <View style={s.lockedBadge}>
-                                    <Ionicons
-                                        name="shield-checkmark"
-                                        size={11}
-                                        color={Colors.danger}
-                                    />
-                                    <Text style={s.lockedBadgeText}>Included (Default)</Text>
-                                </View>
+            {(section === 'all' || section === 'catering') && (
+                <>
+                    {cateringFacility && onCateringFacilityChange && (
+                        <SectionCard accentColor={Colors.success}>
+                            <SectionTitle
+                                icon="restaurant-outline"
+                                title="Catering Facility"
+                                subtitle="Tell guests how food and outside catering are handled"
+                                iconColor={Colors.success}
+                                bgColor={Colors.successLight}
+                            />
+                            <FacilityChoice
+                                label="Catering available at venue"
+                                value={cateringFacility.available}
+                                onChange={available =>
+                                    onCateringFacilityChange({
+                                        ...cateringFacility,
+                                        available,
+                                        outsideCateringAllowed: available
+                                            ? cateringFacility.outsideCateringAllowed
+                                            : false,
+                                    })
+                                }
+                            />
+                            {cateringFacility.available && (
+                                <FacilityChoice
+                                    label="Outside catering allowed"
+                                    value={cateringFacility.outsideCateringAllowed}
+                                    onChange={outsideCateringAllowed =>
+                                        onCateringFacilityChange({
+                                            ...cateringFacility,
+                                            outsideCateringAllowed,
+                                        })
+                                    }
+                                />
                             )}
-                        </TouchableOpacity>
-
-                        {/* Pricing — only for non-locked selected items */}
-                        {item.selected && !item.locked && (
-                            <View style={s.amenExpanded}>
-                                <View style={s.radioRow}>
-                                    <PricingRadio
-                                        value={item.type}
-                                        onChange={v =>
-                                            updateBasic(idx, {
-                                                type: v,
-                                                rate: v === 'Included' ? '' : item.rate,
-                                                maxQuantity:
-                                                    v === 'Included' ? '' : item.maxQuantity,
-                                            })
-                                        }
-                                    />
-                                    {item.type === 'Paid' && (
-                                        <View style={s.rateRow}>
-                                            <Text style={s.rateLabel}>Rate:</Text>
-                                            <View style={s.rateInputBox}>
-                                                <Text style={s.rupee}>₹</Text>
-                                                <TextInput
-                                                    style={s.rateInputText}
-                                                    placeholder="0"
-                                                    placeholderTextColor={Colors.charcoalLight}
-                                                    value={item.rate}
-                                                    onChangeText={v =>
-                                                        updateBasic(idx, { rate: v })
+                        </SectionCard>
+                    )}
+                    {/* ── Beverages ── */}
+                    <SectionCard accentColor={Colors.info}>
+                        <SectionTitle
+                            icon="cafe-outline"
+                            title="Beverages"
+                            subtitle="Select available beverages and set rates"
+                            iconColor={Colors.info}
+                            bgColor={Colors.infoLight}
+                        />
+                        {data.beverages.map((bev, idx) => (
+                            <View key={bev.id}>
+                                <TouchableOpacity
+                                    style={[s.amenCard, bev.selected && s.amenCardActive]}
+                                    onPress={() => updateBeverage(idx, { selected: !bev.selected })}
+                                    activeOpacity={0.75}
+                                >
+                                    <View style={s.amenRow}>
+                                        <View
+                                            style={[s.checkbox, bev.selected && s.checkboxActive]}
+                                        >
+                                            {bev.selected && (
+                                                <Ionicons
+                                                    name="checkmark"
+                                                    size={11}
+                                                    color={Colors.white}
+                                                />
+                                            )}
+                                        </View>
+                                        <Text
+                                            style={[s.amenText, bev.selected && s.amenTextActive]}
+                                        >
+                                            {bev.name}
+                                        </Text>
+                                        <Text style={s.unitBadge}>{bev.unit}</Text>
+                                    </View>
+                                </TouchableOpacity>
+                                {bev.selected && (
+                                    <View style={s.expandedFields}>
+                                        <View style={s.fieldRow}>
+                                            <View style={{ flex: 1 }}>
+                                                <Field
+                                                    label="Rate (₹)"
+                                                    placeholder="0.00"
+                                                    icon="cash-outline"
+                                                    value={bev.ratePerUnit}
+                                                    onChangeText={(v: string) =>
+                                                        updateBeverage(idx, { ratePerUnit: v })
                                                     }
                                                     keyboardType="numeric"
                                                 />
                                             </View>
-                                            <View style={s.miniPickerWrap}>
-                                                <RateTypePicker
-                                                    value={item.rateType}
-                                                    onChange={v =>
-                                                        updateBasic(idx, { rateType: v })
+                                            <View style={{ flex: 1 }}>
+                                                <Field
+                                                    label="Brand (optional)"
+                                                    placeholder="e.g. Bisleri"
+                                                    icon="pricetag-outline"
+                                                    value={bev.brand}
+                                                    onChangeText={(v: string) =>
+                                                        updateBeverage(idx, { brand: v })
                                                     }
                                                 />
                                             </View>
                                         </View>
-                                    )}
-                                </View>
-                                {item.type === 'Paid' && (
-                                    <View style={[s.rateRow, { marginTop: Spacing.xs }]}>
-                                        <Text style={s.rateLabel}>Max:</Text>
-                                        <View style={s.rateInputBox}>
-                                            <TextInput
-                                                style={s.rateInputText}
-                                                placeholder="Unlimited"
-                                                placeholderTextColor={Colors.charcoalLight}
-                                                value={item.maxQuantity}
-                                                onChangeText={v =>
-                                                    updateBasic(idx, { maxQuantity: v })
-                                                }
-                                                keyboardType="numeric"
-                                            />
-                                        </View>
                                     </View>
                                 )}
                             </View>
-                        )}
-                    </View>
-                ))}
-            </SectionCard>
-            </>
-            )}
+                        ))}
+                    </SectionCard>
 
-            {(section === 'all' || section === 'catering') && (
-            <>
-            {cateringFacility && onCateringFacilityChange && (
-                <SectionCard accentColor={Colors.success}>
-                    <SectionTitle
-                        icon="restaurant-outline"
-                        title="Catering Facility"
-                        subtitle="Tell guests how food and outside catering are handled"
-                        iconColor={Colors.success}
-                        bgColor={Colors.successLight}
-                    />
-                    <FacilityChoice
-                        label="Catering available at venue"
-                        value={cateringFacility.available}
-                        onChange={available => onCateringFacilityChange({
-                            ...cateringFacility,
-                            available,
-                            outsideCateringAllowed: available
-                                ? cateringFacility.outsideCateringAllowed
-                                : false,
-                        })}
-                    />
-                    {cateringFacility.available && (
-                        <FacilityChoice
-                            label="Outside catering allowed"
-                            value={cateringFacility.outsideCateringAllowed}
-                            onChange={outsideCateringAllowed => onCateringFacilityChange({
-                                ...cateringFacility,
-                                outsideCateringAllowed,
-                            })}
+                    {/* ── Food Options ── */}
+                    <SectionCard accentColor={Colors.success}>
+                        <SectionTitle
+                            icon="restaurant-outline"
+                            title="Food Options"
+                            subtitle="Select food packages and set rates"
+                            iconColor={Colors.success}
+                            bgColor={Colors.successLight}
                         />
-                    )}
-                </SectionCard>
-            )}
-            {/* ── Beverages ── */}
-            <SectionCard accentColor={Colors.info}>
-                <SectionTitle
-                    icon="cafe-outline"
-                    title="Beverages"
-                    subtitle="Select available beverages and set rates"
-                    iconColor={Colors.info}
-                    bgColor={Colors.infoLight}
-                />
-                {data.beverages.map((bev, idx) => (
-                    <View key={bev.id}>
-                        <TouchableOpacity
-                            style={[s.amenCard, bev.selected && s.amenCardActive]}
-                            onPress={() => updateBeverage(idx, { selected: !bev.selected })}
-                            activeOpacity={0.75}
-                        >
-                            <View style={s.amenRow}>
-                                <View style={[s.checkbox, bev.selected && s.checkboxActive]}>
-                                    {bev.selected && (
-                                        <Ionicons name="checkmark" size={11} color={Colors.white} />
+
+                        {/* Snacks */}
+                        <Text style={s.foodGroupLabel}>Snacks</Text>
+                        {snacks.map(pack => {
+                            const idx = foodIdx(pack);
+                            return (
+                                <View key={pack.id}>
+                                    <TouchableOpacity
+                                        style={[s.amenCard, pack.selected && s.amenCardActive]}
+                                        onPress={() =>
+                                            updateFood(idx, { selected: !pack.selected })
+                                        }
+                                        activeOpacity={0.75}
+                                    >
+                                        <View style={s.amenRow}>
+                                            <View
+                                                style={[
+                                                    s.checkbox,
+                                                    pack.selected && s.checkboxActive,
+                                                ]}
+                                            >
+                                                {pack.selected && (
+                                                    <Ionicons
+                                                        name="checkmark"
+                                                        size={11}
+                                                        color={Colors.white}
+                                                    />
+                                                )}
+                                            </View>
+                                            <Text
+                                                style={[
+                                                    s.amenText,
+                                                    pack.selected && s.amenTextActive,
+                                                ]}
+                                            >
+                                                {pack.name}
+                                            </Text>
+                                        </View>
+                                    </TouchableOpacity>
+                                    {pack.selected && (
+                                        <View style={s.expandedFields}>
+                                            <View style={s.fieldRow}>
+                                                <View style={{ flex: 1 }}>
+                                                    <Field
+                                                        label="Rate per plate (₹)"
+                                                        placeholder="0"
+                                                        icon="cash-outline"
+                                                        value={pack.ratePerPlate}
+                                                        onChangeText={(v: string) =>
+                                                            updateFood(idx, { ratePerPlate: v })
+                                                        }
+                                                        keyboardType="numeric"
+                                                    />
+                                                </View>
+                                                <View style={{ flex: 1 }}>
+                                                    <Field
+                                                        label="Item names"
+                                                        placeholder="Samosa, Kachori..."
+                                                        icon="list-outline"
+                                                        value={pack.items}
+                                                        onChangeText={(v: string) =>
+                                                            updateFood(idx, { items: v })
+                                                        }
+                                                    />
+                                                </View>
+                                            </View>
+                                        </View>
                                     )}
                                 </View>
-                                <Text style={[s.amenText, bev.selected && s.amenTextActive]}>
-                                    {bev.name}
-                                </Text>
-                                <Text style={s.unitBadge}>{bev.unit}</Text>
-                            </View>
-                        </TouchableOpacity>
-                        {bev.selected && (
-                            <View style={s.expandedFields}>
-                                <View style={s.fieldRow}>
-                                    <View style={{ flex: 1 }}>
-                                        <Field
-                                            label="Rate (₹)"
-                                            placeholder="0.00"
-                                            icon="cash-outline"
-                                            value={bev.ratePerUnit}
-                                            onChangeText={(v: string) =>
-                                                updateBeverage(idx, { ratePerUnit: v })
-                                            }
-                                            keyboardType="numeric"
-                                        />
-                                    </View>
-                                    <View style={{ flex: 1 }}>
-                                        <Field
-                                            label="Brand (optional)"
-                                            placeholder="e.g. Bisleri"
-                                            icon="pricetag-outline"
-                                            value={bev.brand}
-                                            onChangeText={(v: string) =>
-                                                updateBeverage(idx, { brand: v })
-                                            }
-                                        />
-                                    </View>
-                                </View>
-                            </View>
-                        )}
-                    </View>
-                ))}
-            </SectionCard>
+                            );
+                        })}
 
-            {/* ── Food Options ── */}
-            <SectionCard accentColor={Colors.success}>
-                <SectionTitle
-                    icon="restaurant-outline"
-                    title="Food Options"
-                    subtitle="Select food packages and set rates"
-                    iconColor={Colors.success}
-                    bgColor={Colors.successLight}
-                />
-
-                {/* Snacks */}
-                <Text style={s.foodGroupLabel}>Snacks</Text>
-                {snacks.map(pack => {
-                    const idx = foodIdx(pack);
-                    return (
-                        <View key={pack.id}>
-                            <TouchableOpacity
-                                style={[s.amenCard, pack.selected && s.amenCardActive]}
-                                onPress={() => updateFood(idx, { selected: !pack.selected })}
-                                activeOpacity={0.75}
-                            >
-                                <View style={s.amenRow}>
-                                    <View style={[s.checkbox, pack.selected && s.checkboxActive]}>
-                                        {pack.selected && (
-                                            <Ionicons
-                                                name="checkmark"
-                                                size={11}
-                                                color={Colors.white}
-                                            />
-                                        )}
-                                    </View>
-                                    <Text style={[s.amenText, pack.selected && s.amenTextActive]}>
-                                        {pack.name}
-                                    </Text>
-                                </View>
-                            </TouchableOpacity>
-                            {pack.selected && (
-                                <View style={s.expandedFields}>
-                                    <View style={s.fieldRow}>
-                                        <View style={{ flex: 1 }}>
-                                            <Field
-                                                label="Rate per plate (₹)"
-                                                placeholder="0"
-                                                icon="cash-outline"
-                                                value={pack.ratePerPlate}
-                                                onChangeText={(v: string) =>
-                                                    updateFood(idx, { ratePerPlate: v })
-                                                }
-                                                keyboardType="numeric"
-                                            />
-                                        </View>
-                                        <View style={{ flex: 1 }}>
-                                            <Field
-                                                label="Item names"
-                                                placeholder="Samosa, Kachori..."
-                                                icon="list-outline"
-                                                value={pack.items}
-                                                onChangeText={(v: string) =>
-                                                    updateFood(idx, { items: v })
-                                                }
-                                            />
-                                        </View>
-                                    </View>
-                                </View>
-                            )}
-                        </View>
-                    );
-                })}
-
-                {/* Breakfast */}
-                <Text style={[s.foodGroupLabel, { marginTop: Spacing.md }]}>Breakfast Packs</Text>
-                {breakfast.map(pack => {
-                    const idx = foodIdx(pack);
-                    return (
-                        <View key={pack.id}>
-                            <TouchableOpacity
-                                style={[s.amenCard, pack.selected && s.amenCardActive]}
-                                onPress={() => updateFood(idx, { selected: !pack.selected })}
-                                activeOpacity={0.75}
-                            >
-                                <View style={s.amenRow}>
-                                    <View style={[s.checkbox, pack.selected && s.checkboxActive]}>
-                                        {pack.selected && (
-                                            <Ionicons
-                                                name="checkmark"
-                                                size={11}
-                                                color={Colors.white}
-                                            />
-                                        )}
-                                    </View>
-                                    <Text style={[s.amenText, pack.selected && s.amenTextActive]}>
-                                        {pack.name}
-                                    </Text>
-                                </View>
-                            </TouchableOpacity>
-                            {pack.selected && (
-                                <View style={s.expandedFields}>
-                                    <View style={s.fieldRow}>
-                                        <View style={{ flex: 1 }}>
-                                            <Field
-                                                label="Rate (₹)"
-                                                placeholder="0"
-                                                icon="cash-outline"
-                                                value={pack.ratePerPlate}
-                                                onChangeText={(v: string) =>
-                                                    updateFood(idx, { ratePerPlate: v })
-                                                }
-                                                keyboardType="numeric"
-                                            />
-                                        </View>
-                                        <View style={{ flex: 1 }}>
-                                            <Field
-                                                label="Item names"
-                                                placeholder="Poha, Idli..."
-                                                icon="list-outline"
-                                                value={pack.items}
-                                                onChangeText={(v: string) =>
-                                                    updateFood(idx, { items: v })
-                                                }
-                                            />
-                                        </View>
-                                    </View>
-                                </View>
-                            )}
-                        </View>
-                    );
-                })}
-
-                {/* Lunch Thalis */}
-                <Text style={[s.foodGroupLabel, { marginTop: Spacing.md }]}>Lunch Thalis</Text>
-                <Text style={s.foodGroupSub}>
-                    Select thali type, then choose categories (Regular/Special/Maharaja)
-                </Text>
-                <ThaliAddRow existing={data.lunchThalis} onAdd={addThali} />
-                {data.lunchThalis.length === 0 ? (
-                    <View style={s.emptyThali}>
-                        <Text style={s.emptyThaliText}>
-                            No thalis added yet. Select from dropdown above.
+                        {/* Breakfast */}
+                        <Text style={[s.foodGroupLabel, { marginTop: Spacing.md }]}>
+                            Breakfast Packs
                         </Text>
-                    </View>
-                ) : (
-                    data.lunchThalis.map((thali, idx) => (
-                        <ThaliCard
-                            key={thali.thaliType}
-                            thali={thali}
-                            idx={idx}
-                            onToggleCategory={toggleThaliCategory}
-                            onUpdateCategory={updateThaliCategory}
-                            onRemove={removeThali}
-                        />
-                    ))
-                )}
+                        {breakfast.map(pack => {
+                            const idx = foodIdx(pack);
+                            return (
+                                <View key={pack.id}>
+                                    <TouchableOpacity
+                                        style={[s.amenCard, pack.selected && s.amenCardActive]}
+                                        onPress={() =>
+                                            updateFood(idx, { selected: !pack.selected })
+                                        }
+                                        activeOpacity={0.75}
+                                    >
+                                        <View style={s.amenRow}>
+                                            <View
+                                                style={[
+                                                    s.checkbox,
+                                                    pack.selected && s.checkboxActive,
+                                                ]}
+                                            >
+                                                {pack.selected && (
+                                                    <Ionicons
+                                                        name="checkmark"
+                                                        size={11}
+                                                        color={Colors.white}
+                                                    />
+                                                )}
+                                            </View>
+                                            <Text
+                                                style={[
+                                                    s.amenText,
+                                                    pack.selected && s.amenTextActive,
+                                                ]}
+                                            >
+                                                {pack.name}
+                                            </Text>
+                                        </View>
+                                    </TouchableOpacity>
+                                    {pack.selected && (
+                                        <View style={s.expandedFields}>
+                                            <View style={s.fieldRow}>
+                                                <View style={{ flex: 1 }}>
+                                                    <Field
+                                                        label="Rate (₹)"
+                                                        placeholder="0"
+                                                        icon="cash-outline"
+                                                        value={pack.ratePerPlate}
+                                                        onChangeText={(v: string) =>
+                                                            updateFood(idx, { ratePerPlate: v })
+                                                        }
+                                                        keyboardType="numeric"
+                                                    />
+                                                </View>
+                                                <View style={{ flex: 1 }}>
+                                                    <Field
+                                                        label="Item names"
+                                                        placeholder="Poha, Idli..."
+                                                        icon="list-outline"
+                                                        value={pack.items}
+                                                        onChangeText={(v: string) =>
+                                                            updateFood(idx, { items: v })
+                                                        }
+                                                    />
+                                                </View>
+                                            </View>
+                                        </View>
+                                    )}
+                                </View>
+                            );
+                        })}
 
-                {/* Kitchen & Dining */}
-                <View style={[s.fieldRow, { marginTop: Spacing.md }]}>
-                    <View style={{ flex: 1 }}>
-                        <FacilityToggle
-                            label="Kitchen Access"
-                            data={data.kitchenAccess}
-                            onChange={p => updateFacility('kitchenAccess', p)}
-                        />
-                    </View>
-                    <View style={{ flex: 1 }}>
-                        <FacilityToggle
-                            label="Dining Area"
-                            data={data.diningArea}
-                            onChange={p => updateFacility('diningArea', p)}
-                        />
-                    </View>
-                </View>
-            </SectionCard>
-            </>
+                        {/* Lunch Thalis */}
+                        <Text style={[s.foodGroupLabel, { marginTop: Spacing.md }]}>
+                            Lunch Thalis
+                        </Text>
+                        <Text style={s.foodGroupSub}>
+                            Select thali type, then choose categories (Regular/Special/Maharaja)
+                        </Text>
+                        <ThaliAddRow existing={data.lunchThalis} onAdd={addThali} />
+                        {data.lunchThalis.length === 0 ? (
+                            <View style={s.emptyThali}>
+                                <Text style={s.emptyThaliText}>
+                                    No thalis added yet. Select from dropdown above.
+                                </Text>
+                            </View>
+                        ) : (
+                            data.lunchThalis.map((thali, idx) => (
+                                <ThaliCard
+                                    key={thali.thaliType}
+                                    thali={thali}
+                                    idx={idx}
+                                    onToggleCategory={toggleThaliCategory}
+                                    onUpdateCategory={updateThaliCategory}
+                                    onRemove={removeThali}
+                                />
+                            ))
+                        )}
+
+                        {/* Kitchen & Dining */}
+                        <View style={[s.fieldRow, { marginTop: Spacing.md }]}>
+                            <View style={{ flex: 1 }}>
+                                <FacilityToggle
+                                    label="Kitchen Access"
+                                    data={data.kitchenAccess}
+                                    onChange={p => updateFacility('kitchenAccess', p)}
+                                />
+                            </View>
+                            <View style={{ flex: 1 }}>
+                                <FacilityToggle
+                                    label="Dining Area"
+                                    data={data.diningArea}
+                                    onChange={p => updateFacility('diningArea', p)}
+                                />
+                            </View>
+                        </View>
+                    </SectionCard>
+                </>
             )}
 
             {(section === 'all' || section === 'additional') && (
-            <>
-            {/* ── Additional Facilities ── */}
-            <SectionCard accentColor={Colors.warning}>
-                <SectionTitle
-                    icon="build-outline"
-                    title="Additional Facilities"
-                    subtitle="Select facilities and specify if they are included or paid"
-                    iconColor={Colors.warning}
-                    bgColor={Colors.warningLight}
-                />
-                {data.additional.map((item, idx) => (
-                    <View key={item.name} style={[s.amenCard, item.selected && s.amenCardActive]}>
-                        <TouchableOpacity
-                            style={s.amenRow}
-                            onPress={() =>
-                                updateAdditional(idx, {
-                                    selected: !item.selected,
-                                    type: 'Included',
-                                    rate: '',
-                                })
-                            }
-                            activeOpacity={0.75}
-                        >
-                            <View style={[s.checkbox, item.selected && s.checkboxActive]}>
-                                {item.selected && (
-                                    <Ionicons name="checkmark" size={11} color={Colors.white} />
-                                )}
-                            </View>
-                            <Text style={[s.amenText, item.selected && s.amenTextActive]}>
-                                {item.name}
-                            </Text>
-                        </TouchableOpacity>
+                <>
+                    {/* ── Additional Facilities ── */}
+                    <SectionCard accentColor={Colors.warning}>
+                        <SectionTitle
+                            icon="build-outline"
+                            title="Additional Facilities"
+                            subtitle="Select facilities and specify if they are included or paid"
+                            iconColor={Colors.warning}
+                            bgColor={Colors.warningLight}
+                        />
+                        {data.additional.map((item, idx) => (
+                            <View
+                                key={item.name}
+                                style={[s.amenCard, item.selected && s.amenCardActive]}
+                            >
+                                <TouchableOpacity
+                                    style={s.amenRow}
+                                    onPress={() =>
+                                        updateAdditional(idx, {
+                                            selected: !item.selected,
+                                            type: 'Included',
+                                            rate: '',
+                                        })
+                                    }
+                                    activeOpacity={0.75}
+                                >
+                                    <View style={[s.checkbox, item.selected && s.checkboxActive]}>
+                                        {item.selected && (
+                                            <Ionicons
+                                                name="checkmark"
+                                                size={11}
+                                                color={Colors.white}
+                                            />
+                                        )}
+                                    </View>
+                                    <Text style={[s.amenText, item.selected && s.amenTextActive]}>
+                                        {item.name}
+                                    </Text>
+                                </TouchableOpacity>
 
-                        {item.selected && (
-                            <View style={s.amenExpanded}>
-                                <View style={s.radioRow}>
-                                    <PricingRadio
-                                        value={item.type}
-                                        onChange={v => updateAdditional(idx, { type: v, rate: '' })}
-                                    />
-                                </View>
-                                {item.type === 'Paid' && (
-                                    <View style={[s.rateRow, { marginTop: Spacing.xs }]}>
-                                        <Text style={s.rateLabel}>Charges:</Text>
-                                        <View style={s.rateInputBox}>
-                                            <Text style={s.rupee}>₹</Text>
-                                            <TextInput
-                                                style={s.rateInputText}
-                                                placeholder="0"
-                                                placeholderTextColor={Colors.charcoalLight}
-                                                value={item.rate}
-                                                onChangeText={v =>
-                                                    updateAdditional(idx, { rate: v })
+                                {item.selected && (
+                                    <View style={s.amenExpanded}>
+                                        <View style={s.radioRow}>
+                                            <PricingRadio
+                                                value={item.type}
+                                                onChange={v =>
+                                                    updateAdditional(idx, { type: v, rate: '' })
                                                 }
-                                                keyboardType="numeric"
                                             />
                                         </View>
+                                        {item.type === 'Paid' && (
+                                            <View style={[s.rateRow, { marginTop: Spacing.xs }]}>
+                                                <Text style={s.rateLabel}>Charges:</Text>
+                                                <View style={s.rateInputBox}>
+                                                    <Text style={s.rupee}>₹</Text>
+                                                    <TextInput
+                                                        style={s.rateInputText}
+                                                        placeholder="0"
+                                                        placeholderTextColor={Colors.charcoalLight}
+                                                        value={item.rate}
+                                                        onChangeText={v =>
+                                                            updateAdditional(idx, { rate: v })
+                                                        }
+                                                        keyboardType="numeric"
+                                                    />
+                                                </View>
+                                            </View>
+                                        )}
                                     </View>
                                 )}
                             </View>
-                        )}
-                    </View>
-                ))}
-            </SectionCard>
-            </>
+                        ))}
+                    </SectionCard>
+                </>
             )}
 
             <NavButtons onPrev={onPrev} onNext={onNext} />
@@ -624,10 +691,18 @@ function FacilityChoice({
                     return (
                         <TouchableOpacity
                             key={option}
-                            style={[s.facilityChoiceButton, selected && s.facilityChoiceButtonActive]}
+                            style={[
+                                s.facilityChoiceButton,
+                                selected && s.facilityChoiceButtonActive,
+                            ]}
                             onPress={() => onChange(option === 'Yes')}
                         >
-                            <Text style={[s.facilityChoiceText, selected && s.facilityChoiceTextActive]}>
+                            <Text
+                                style={[
+                                    s.facilityChoiceText,
+                                    selected && s.facilityChoiceTextActive,
+                                ]}
+                            >
                                 {option}
                             </Text>
                         </TouchableOpacity>

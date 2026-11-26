@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { Colors, Spacing, Typography } from '@/theme/theme';
+import { Colors, Spacing, Typography } from '@/theme';
 import Field from '@/components/UI/InputField';
 import { AmbassadorRegistration } from '../types/AmbassadarRegister';
 import { FieldErrors } from '../validation/ambassadorValidation';
@@ -68,7 +68,9 @@ export default function StepBankDetails({ data, onChange, errors }: StepBankDeta
                         placeholder="Bank account number"
                         icon="card-outline"
                         value={bankDetails.accountNumber}
-                        onChangeText={t => setBank('accountNumber', t.replace(/\D/g, '').slice(0, 18))}
+                        onChangeText={t =>
+                            setBank('accountNumber', t.replace(/\D/g, '').slice(0, 18))
+                        }
                         keyboardType="number-pad"
                         secureTextEntry={!showAccountNumber}
                         trailingIcon={showAccountNumber ? 'eye-off-outline' : 'eye-outline'}

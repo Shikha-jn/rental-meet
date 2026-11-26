@@ -1,4 +1,4 @@
-import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme/theme';
+import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme';
 import { View, Image, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { VendorService } from '../types/VendorService';
@@ -25,7 +25,7 @@ export function ServiceCard({
     const displayName = service.brandName ?? service.companyName ?? 'Vendor';
 
     return (
-        <View style={sv.card} onTouchEnd={onViewProfile} >
+        <View style={sv.card} onTouchEnd={onViewProfile}>
             {/* Image */}
             <View style={sv.imageWrap}>
                 {service.featuredImage ? (

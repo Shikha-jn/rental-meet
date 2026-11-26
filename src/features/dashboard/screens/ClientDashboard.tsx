@@ -22,7 +22,7 @@ import FeaturedCard from '@/components/landing/featuredCard';
 import useEntrance from '@/hooks/useEntrance';
 import { ClientTabParamList } from '@/navigations/tabNavigations/ClientTabNavigation';
 import { useAuthStore } from '@/store/useAuthStore';
-import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme/theme';
+import { Colors, Radii, Spacing, Shadows, Typography } from '@/theme';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import { VenueType } from '@/features/venueType/types/VenueType';
 import { useGetAllVenue } from '@/features/venue/hooks/useGetAllVenue';
@@ -429,7 +429,10 @@ export default function ClientDashboard({ navigation }: landingProps) {
         return null;
     };
 
-    const goToAmbassadorRegister = () =>navigation.getParent<NativeStackNavigationProp<RootStackParamList>>()?.navigate('ambassadorRegister');
+    const goToAmbassadorRegister = () =>
+        navigation
+            .getParent<NativeStackNavigationProp<RootStackParamList>>()
+            ?.navigate('ambassadorRegister');
     // ── Render ────────────────────────────────────────────────────────────────
     return (
         <View style={s.root}>

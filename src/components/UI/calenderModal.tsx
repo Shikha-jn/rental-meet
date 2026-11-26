@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Modal, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme/theme';
+import { Colors, Radii, Shadows, Spacing, Typography } from '@/theme';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -438,35 +438,36 @@ export default function CalendarModal({
                             </TouchableOpacity>
                         </View>
                         <View style={cal.pickerGrid}>
-                            {Array.from({ length: YEARS_PER_PAGE }, (_, i) => yearPageStart + i).map(
-                                year => {
-                                    const disabled = year < minYear || year > maxYear;
-                                    const isCurrent = year === viewYear;
-                                    return (
-                                        <TouchableOpacity
-                                            key={year}
+                            {Array.from(
+                                { length: YEARS_PER_PAGE },
+                                (_, i) => yearPageStart + i,
+                            ).map(year => {
+                                const disabled = year < minYear || year > maxYear;
+                                const isCurrent = year === viewYear;
+                                return (
+                                    <TouchableOpacity
+                                        key={year}
+                                        style={[
+                                            cal.pickerCell,
+                                            isCurrent && cal.pickerCellSelected,
+                                            disabled && cal.pickerCellDisabled,
+                                        ]}
+                                        onPress={disabled ? undefined : () => selectYear(year)}
+                                        disabled={disabled}
+                                        activeOpacity={0.75}
+                                    >
+                                        <Text
                                             style={[
-                                                cal.pickerCell,
-                                                isCurrent && cal.pickerCellSelected,
-                                                disabled && cal.pickerCellDisabled,
+                                                cal.pickerCellText,
+                                                isCurrent && cal.pickerCellTextSelected,
+                                                disabled && cal.pickerCellTextDisabled,
                                             ]}
-                                            onPress={disabled ? undefined : () => selectYear(year)}
-                                            disabled={disabled}
-                                            activeOpacity={0.75}
                                         >
-                                            <Text
-                                                style={[
-                                                    cal.pickerCellText,
-                                                    isCurrent && cal.pickerCellTextSelected,
-                                                    disabled && cal.pickerCellTextDisabled,
-                                                ]}
-                                            >
-                                                {year}
-                                            </Text>
-                                        </TouchableOpacity>
-                                    );
-                                },
-                            )}
+                                            {year}
+                                        </Text>
+                                    </TouchableOpacity>
+                                );
+                            })}
                         </View>
                     </>
                 )}

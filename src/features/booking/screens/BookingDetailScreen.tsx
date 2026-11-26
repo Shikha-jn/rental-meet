@@ -18,7 +18,7 @@ import { useApproveBooking } from '../hooks/useApproveBooking';
 import { ApiError } from '@/types/ApiError';
 import { useAlert } from '@/context/AlertContext';
 import { useAuthStore } from '@/store/useAuthStore';
-import { Colors, Spacing, Radii, Typography, Shadows, StatusConfig } from '@/theme/theme';
+import { Colors, Spacing, Radii, Typography, Shadows, StatusConfig } from '@/theme';
 import { useCreatePaymentOrder, useVerifyPayment } from '../hooks/usePayment';
 import { Config } from 'react-native-config';
 import RazorpayCheckout from 'react-native-razorpay';
@@ -442,7 +442,7 @@ export default function BookingDetailScreen({ route, navigation }: BookingDetail
                 createPaymentOrder(
                     {
                         bookingId,
-                        amount: priceBreakdown?.total ,
+                        amount: priceBreakdown?.total,
                         bookingType: booking.bookingType,
                     },
                     {
@@ -459,7 +459,11 @@ export default function BookingDetailScreen({ route, navigation }: BookingDetail
                                     name: 'RentalMeet',
                                     description: `Booking Payment - ${venueName}`,
                                     order_id: orderData.order.id,
-                                    prefill: { name: customerDetails?.fullName, email: customerDetails?.email, contact: customerDetails?.phone },
+                                    prefill: {
+                                        name: customerDetails?.fullName,
+                                        email: customerDetails?.email,
+                                        contact: customerDetails?.phone,
+                                    },
                                     theme: { color: '#F59F0A' },
                                 };
 
@@ -504,12 +508,7 @@ export default function BookingDetailScreen({ route, navigation }: BookingDetail
                     },
                 );
             }),
-        [
-            createPaymentOrder,
-            verifyPaymentMutate,
-            alert,
-            navigation,
-        ],
+        [createPaymentOrder, verifyPaymentMutate, alert, navigation],
     );
 
     // ── Render ───────────────────────────────────────────────────────────────

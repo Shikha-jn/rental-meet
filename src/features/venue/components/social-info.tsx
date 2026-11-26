@@ -1,12 +1,8 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import {
-    NavButtons,
-    SectionCard,
-    SectionTitle,
-} from '@/components/UI/shared-components';
+import { NavButtons, SectionCard, SectionTitle } from '@/components/UI/shared-components';
 import Field from '@/components/UI/InputField';
-import { Colors, Spacing, Typography } from '@/theme/theme';
+import { Colors, Spacing, Typography } from '@/theme';
 import { VenueFormData } from '../types/VenueFormData';
 
 interface Props {
@@ -69,7 +65,9 @@ export default function StepSocialLinks({ data, onChange, onPrev, onNext }: Prop
                     autoCapitalize="none"
                 />
                 <View style={styles.note}>
-                    <Text style={styles.noteText}>These links are optional and can be added or changed later.</Text>
+                    <Text style={styles.noteText}>
+                        These links are optional and can be added or changed later.
+                    </Text>
                 </View>
             </SectionCard>
             <NavButtons onPrev={onPrev} onNext={onNext} />

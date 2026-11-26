@@ -20,7 +20,7 @@ import VenueCard from '@/components/venues/venueCard';
 import { ClientTabParamList } from '@/navigations/tabNavigations/ClientTabNavigation';
 import { OwnerTabParamList } from '@/navigations/tabNavigations/OwnerTabNavigation';
 import { useAuthStore } from '@/store/useAuthStore';
-import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme/theme';
+import { Colors, Spacing, Radii, Shadows, Typography } from '@/theme';
 import { RootStackParamList } from '@/types/RootStackParamList';
 import { useGetVenueType } from '@/features/venueType/hooks/useGetVenueType';
 import { useGetAllVenue } from '../hooks/useGetAllVenue';
@@ -75,7 +75,7 @@ export default function VenuesScreen({ navigation, route }: VenueProps) {
     const priceActive = priceLow > PRICE_MIN || priceHigh < PRICE_MAX;
     const [filtersExpanded, setFiltersExpanded] = useState(false);
     const [ownerFilter, setOwnerFilter] = useState<string>('all');
-    
+
     const fetchCityOptions = useCallback(async (query: string): Promise<DropdownOption[]> => {
         const results = await getCities(query);
         return results.map(r => ({ name: r.name, placeId: r.placeId }));
@@ -245,18 +245,21 @@ export default function VenuesScreen({ navigation, route }: VenueProps) {
         setAvailabilityModalVisible(false);
         setTimeout(() => {
             setSelectedVenue(null);
-            setVenueSku('')
+            setVenueSku('');
             setBlockDate(null);
             setReason('');
         }, 300);
     }, []);
 
     const handleToggleActive = useCallback(() => {
-        debugger
+        debugger;
         if (!selectedVenue?._id) return;
         setOperationLoading(selectedVenue.isActive ? 'Disabling venue…' : 'Enabling venue…');
         toggleActive(
-            { id: selectedVenue._id, payload: { currentIsActive: selectedVenue?.isActive ?? false } },
+            {
+                id: selectedVenue._id,
+                payload: { currentIsActive: selectedVenue?.isActive ?? false },
+            },
             {
                 onSuccess: () => {
                     alert.success(

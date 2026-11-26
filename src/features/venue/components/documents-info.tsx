@@ -25,7 +25,7 @@ import {
     DocumentPickerResponse,
     errorCodes,
 } from '@react-native-documents/picker';
-import { Colors, Typography, Spacing, Radii, Shadows } from '../../../theme/theme';
+import { Colors, Typography, Spacing, Radii, Shadows } from '../../../theme';
 import Field from '../../../components/UI/InputField';
 import {
     StepHeader,

@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { View, StyleSheet, Animated, Dimensions, Platform, LayoutChangeEvent } from 'react-native';
-import { Colors, TAB_BAR_HEIGHT } from '../../theme/theme';
+import { Colors, TAB_BAR_HEIGHT } from '../../theme';
 import CenterTab from './center-tab';
 import RegularTab from './regular-tab';
 import ParticleBurst from './particle-burst';
