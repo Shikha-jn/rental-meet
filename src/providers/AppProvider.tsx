@@ -1,10 +1,10 @@
-import AlertProvider from '@/context/AlertProvider';
-import ToastProvider from '@/context/ToastProvider';
-import { queryClient } from '@/lib/queryClient';
+import queryClient from '@/lib/queryClient';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { PropsWithChildren } from 'react';
+import AlertProvider from './AlertProvider';
+import ToastProvider from './ToastProvider';
 
-export default function AppProvider({ children }: PropsWithChildren) {
+const AppProvider = ({ children }: PropsWithChildren) => {
     return (
         <QueryClientProvider client={queryClient}>
             <AlertProvider>
@@ -12,4 +12,6 @@ export default function AppProvider({ children }: PropsWithChildren) {
             </AlertProvider>
         </QueryClientProvider>
     );
-}
+};
+
+export default AppProvider;

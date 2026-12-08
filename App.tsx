@@ -1,28 +1,37 @@
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import { StatusBar, StyleSheet } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { colors } from '@/theme/index';
+import AppNavigation from '@/navigation/AppNavigation';
+import { FONTS } from '@/theme/fonts';
+import useAuthStore from '@/store/authStore';
 import { useEffect } from 'react';
-import requestNotificationPermission from '@/utils/requestNotificationPermission';
-import AppNavigation from '@/navigations/AppNavigation';
 
 function App() {
-    const isDarkMode = useColorScheme() === 'dark';
+  const loadAuth = useAuthStore.getState().loadAuth;
 
-    useEffect(() => {
-        requestNotificationPermission();
-    }, []);
+  useEffect(() => {
+    const init = async () => {
+      await loadAuth();
+    };
 
-    return (
-        <SafeAreaProvider>
-            <SafeAreaView style={styles.container}>
-                <AppNavigation />
-            </SafeAreaView>
-        </SafeAreaProvider>
-    );
+    init();
+  }, []);
+
+  return (
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.container}>
+        <StatusBar barStyle={'dark-content'} />
+        <AppNavigation />
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
 }
 const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-    },
+  container: {
+    flex: 1,
+    backgroundColor: colors.background,
+    fontFamily: FONTS.semiBold,
+  },
 });
 
 export default App;

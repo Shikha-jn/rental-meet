@@ -1,10 +1,14 @@
-import { QueryClient } from "@tanstack/react-query";
+import { QueryClient } from '@tanstack/react-query';
 
-export const queryClient = new QueryClient({
+const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
-            retry: 1,
-            staleTime: 1000 * 60 * 5,
-        }
-    }
-})
+            staleTime: 5 * 60 * 1000,
+            gcTime: 10 * 60 * 1000,
+            retry: 2,
+            refetchOnReconnect: true
+        },
+    },
+});
+
+export default queryClient;

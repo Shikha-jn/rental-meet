@@ -14,14 +14,17 @@ module.exports = {
           '@hooks': './src/hooks',
           '@navigation': './src/navigations',
           '@screens': './src/screens',
-          '@service': './src/service',
+          '@service': './src/services',
           '@store': './src/store',
           '@theme': './src/theme',
           '@types': './src/types',
           '@features': './src/features',
-          '@lib': './src/lib'
+          '@lib': './src/lib',
+          '@config': './src/config',
+          '@providers': './src/providers'
         },
       }
-    ]
+    ],
+    'react-native-worklets/plugin'
   ]
 };

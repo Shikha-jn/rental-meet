@@ -1,67 +1,49 @@
-import axios from "axios";
-import { ApiError } from "@/types/ApiError";
-import { useAuthStore } from "@/store/useAuthStore";
+import axios, { AxiosInstance } from 'axios';
+import env from '@config/env';
+import useAuthStore from '@/store/authStore';
+import { ApiError } from '@/types/ApiError';
 
-const BASE_URL = "https://api.rentalmeet.com/api";
-//const BASE_URL = "https://rentalmeet.onrender.com/api";
-//const BASE_URL = "https://subconsciously-unsuppressible-precious.ngrok-free.dev/api";
-
-export const publicClient = axios.create({
-    baseURL: BASE_URL,
+const client = () => axios.create({
+    baseURL: env.API_URL,
     headers: {
-        "Content-Type": "application/json"
+        'Content-Type': 'application/json'
     },
-    timeout: 50000
+    timeout: 5000
 });
 
-//Error handling for the public client
-publicClient.interceptors.response.use(
-    (response) => response,
-    (error) => {
-        const apiError: ApiError = {
-            status: error?.response?.status,
-            message: error?.response?.data?.message || error?.message || "Something went wrong",
-            data: error?.response?.data
+const setupInterceptors = (client: AxiosInstance, isPrivete: boolean) => {
+    client.interceptors.request.use(
+        (config) => {
+            if (isPrivete) {
+                const token = useAuthStore.getState().token;
+
+                if (token) config.headers.Authorization = `Bearer ${token}`;
+            }
+            return config;
+        },
+        (error) => Promise.reject(error)
+    )
+
+    client.interceptors.response.use(
+        (response) => response,
+        (error) => {
+            const status = error?.response?.status;
+
+            const message = error?.response?.data?.message || error?.message || 'Something went wrong';
+
+            const formattedError: ApiError = {
+                status,
+                message,
+                data: error?.response?.data
+            }
+
+            return Promise.reject(formattedError);
         }
+    )
+}
 
-        return Promise.reject(apiError);
-    },
-);
+export const publicClient = client();
+setupInterceptors(publicClient, false);
 
-//Private client for protected routes
-export const privateClient = axios.create({
-    baseURL: BASE_URL,
-    headers: {
-        "Content-Type": "application/json"
-    },
-    timeout: 10000
-})
-
-//Dynamically adding token in private client
-privateClient.interceptors.request.use(
-    (config) => {
-        const token = useAuthStore.getState().token;
-
-        if (token) {
-            config.headers.Authorization = `Bearer ${token}`
-        }
-
-        return config;
-    },
-    (error) => Promise.reject(error)
-);
-
-//Error handling for private client
-privateClient.interceptors.response.use(
-    (response) => response,
-    (error) => {
-
-        const apiError: ApiError = {
-            status: error?.response?.status,
-            message: error?.response?.data?.message || error?.message || "Something went wrong",
-            data: error?.response?.data
-        }
-
-        return Promise.reject(apiError);
-    }
-)
+export const privateClient = client();
+setupInterceptors(privateClient, true);

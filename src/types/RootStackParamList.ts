@@ -1,78 +1,41 @@
-import { Booking } from "@/features/booking/types/Booking";
-import { VendorService } from "@/features/otherService/types/VendorService";
-import { SelectedAmenityItem } from "@/features/venue/models/BookingSheet";
-import { Venue } from "@/features/venue/types/Venue";
-import { AmbassadorTabParamList } from "@/navigations/tabNavigations/AmbassadorTabNavigation";
-import { ClientTabParamList } from "@/navigations/tabNavigations/ClientTabNavigation";
-import { OwnerTabParamList } from "@/navigations/tabNavigations/OwnerTabNavigation";
-import { VendorTabParamList } from "@/navigations/tabNavigations/VendorTabNavigation";
-import { NavigatorScreenParams } from "@react-navigation/native";
+import { BookingDraft } from "@/features/booking/screen/BookingScreen";
 
 export type RootStackParamList = {
-    splash: undefined;
-    login: undefined;
-    registerType: undefined;
-    forgotPassword: undefined;
-    client: NavigatorScreenParams<ClientTabParamList> | undefined;
-    owner: NavigatorScreenParams<OwnerTabParamList> | undefined;
-    vendor: NavigatorScreenParams<VendorTabParamList> | undefined;
-    ambassador: NavigatorScreenParams<AmbassadorTabParamList> | undefined;
-    ambassadorRegister: undefined;
-    venueOwnerRegister: undefined;
-    register: {
-        role: string;
+    Splash: undefined;
+    Welcome: undefined;
+    Login: undefined;
+    RoleSelect: undefined;
+    Register: undefined;
+    Test: undefined;
+    User: undefined;
+    Venue: undefined;
+    Vendor: undefined;
+    Ambassador: undefined;
+    VenueDetail: {
+        sku: string;
+        id: string;
     };
-    venueDetail: {
-        venue: any;
+    ServiceDetail: {
+        slug: string;
+        id: string
     };
-    category: undefined;
-    venueBooking: {
-        venue: Venue;
-        selectedAmenities?: SelectedAmenityItem[];
-        amenitiesTotal?: number;
-        preselectedDurationHours?: number;
-        preselectedDurationType?: string;
+    VendorCreateCoupon: undefined;
+    Notification: undefined;
+    Booking: {
+        sku: string;
     };
-    venueBookingDetail: {
-        bookingId: string;
+    BookingReview: {
+        draft: BookingDraft
     };
-    onBoarding: undefined;
-    addVenue: undefined;
-    updateVenue: {
-        venueId: string;
-    };
-    modifyVenueBooking: {
-        bookingId: string;
-        booking: Booking;
-    };
-    vendorDetail: {
-        service: VendorService;
-    };
-    serviceBooking: {
-        service: any;
-        selectedPackages?: {
-            name: string;
-            price: number;
-            unit?: string;
-            quantity: number;
-            amount: number;
-        }[];
-    };
-    getServiceQuotation: {
-        service: any;
-    };
-    addVendorService: undefined;
-    updateVendorService: {
-        serviceId: string;
-        initialData: VendorService;
-    };
-    serviceBookingDetail: {
-        bookingData: any
-    },
-    referral: undefined;
-    quotationDownload: undefined;
-    notification: undefined;
-    venueCoupon: undefined;
-    enquires: undefined;
-    ambassadorAddVenue: undefined;
-};
+    BookingConfirmed: {
+        bookingNumber: string;
+        venueName: string;
+        bookingDate: string;
+        startTime: string;
+        endTime: string;
+        amount: number;
+        guestCount: number;
+        bookingType: string;
+        confirmationHours: number | undefined;
+    }
+}

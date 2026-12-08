@@ -31,8 +31,8 @@
       "@screens/*": [
         "src/screens/*"
       ],
-      "@service/*": [
-        "src/service/*"
+      "@services/*": [
+        "src/services/*"
       ],
       "@store/*": [
         "src/store/*"
@@ -48,6 +48,12 @@
       ],
       "@lib/*": [
         "src/lib/*"
+      ],
+      "@config/*": [
+        "src/config/*"
+      ],
+      "@providers/*": [
+        "src/providers/*"
       ]
     }
   },
